@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — save recovery protection
+- Preserve unreadable saves in a verified, uniquely named browser-storage backup before allowing replacement.
+- Add a persistent recovery warning and original-save download; block writes if storage cannot be read or backup fails.
+- Clarify when an imported save is available only for the current session because saving is unavailable.
+
 ## V1.5 — theme gallery, achievements and economy pass
 - Added a six-theme gallery with search and live previews (replaces the theme dropdown); press **T** to cycle or open the gallery.
 - Added an **Achievements** tab with 8 milestones that award bonus Coins; rewards save immediately and never reset.

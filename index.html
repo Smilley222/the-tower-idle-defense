@@ -14,6 +14,8 @@
     button:focus-visible{outline:2px solid white;outline-offset:2px}
     button:disabled{cursor:not-allowed;opacity:.52}
     .hidden{display:none!important}
+    .save-warning{position:fixed;z-index:60;bottom:12px;left:12px;width:min(440px,calc(100% - 24px));max-height:50dvh;overflow:auto;padding:14px;background:var(--panel);color:var(--text);border:2px solid var(--gold);border-radius:10px;box-shadow:0 8px 30px #000a;font-size:13px;line-height:1.5}
+    .save-warning p{margin:0 0 10px}.save-warning button{min-height:44px;margin:4px;padding:8px 12px;background:var(--bg);color:var(--text);border:1px solid var(--gold);border-radius:6px}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .app{display:grid;grid-template-columns:minmax(0,1fr) 435px;width:100%;height:100dvh;min-height:0;overflow:hidden}
     .stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#112333 0%,#080e18 52%,#050810 100%)}
@@ -309,6 +311,11 @@
   </style>
 </head>
 <body>
+<section id="save-warning" class="save-warning hidden" role="alert" aria-label="Save recovery warning">
+  <p id="save-warning-text"></p>
+  <button id="btn-recovery-download" class="hidden">Download original save</button>
+  <button id="btn-recovery-dismiss">Dismiss warning</button>
+</section>
 <div class="app">
   <main class="stage" aria-label="Tower defense battlefield">
     <canvas id="gameCanvas" aria-label="Enemies approach the central tower, which shoots automatically"></canvas>
@@ -527,8 +534,37 @@ function validateImport(data) {
   }
   return clean;
 }
-function loadSave(){try{const raw=localStorage.getItem(SAVE_KEY);if(raw)save=validateImport(JSON.parse(raw));}catch(err){console.warn('Save load failed',err);}}
-function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(err){console.warn('Save write failed',err);notify('Browser storage unavailable. Export your save to keep progress.');}}
+let saveWritesBlocked=false,recoveryRaw=null;
+function showSaveWarning(message){el('save-warning-text').textContent=message;el('save-warning').classList.remove('hidden');el('btn-recovery-download').classList.toggle('hidden',recoveryRaw===null);}
+function loadSave(){
+  let raw;
+  try{raw=localStorage.getItem(SAVE_KEY);}catch(err){
+    saveWritesBlocked=true;
+    showSaveWarning('Browser storage could not be read. Saving is disabled to protect any existing progress. You can play temporarily and Export Save from the Workshop. Reload when storage is available.');
+    return;
+  }
+  if(raw===null)return;
+  try{
+    const data=JSON.parse(raw);
+    if(!data||typeof data!=='object'||Array.isArray(data)||(!('coins' in data)&&!('baseDamage' in data)))throw new Error('Not a Tower save');
+    save=validateImport(data);
+  }catch(err){
+    recoveryRaw=raw;
+    // Never reuse a backup key or replace the original unless the exact backup is verified.
+    saveWritesBlocked=true;
+    try{
+      const base=SAVE_KEY+'_RECOVERY_'+Date.now();let key=base,index=0;
+      while(localStorage.getItem(key)!==null)key=base+'_'+(++index);
+      localStorage.setItem(key,raw);
+      if(localStorage.getItem(key)!==raw)throw new Error('Backup verification failed');
+      saveWritesBlocked=false;
+      showSaveWarning('Your saved progress could not be read. The original has been backed up in this browser. Temporary fresh progress will now save normally. Download the original for recovery, or import a known-good save from the Workshop.');
+    }catch(backupError){
+      showSaveWarning('Your saved progress could not be read, and a backup could not be stored. The original is untouched; saving is disabled. Download the original for recovery and Export Save from the Workshop to keep temporary progress. Reload to retry.');
+    }
+  }
+}
+function persist(){if(saveWritesBlocked){notify('Saving disabled to protect your original save. Export temporary progress from the Workshop.');return false;}try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));return true;}catch(err){console.warn('Save write failed',err);notify('Browser storage unavailable. Export your save to keep progress.');return false;}}
 function workshopCost(key){const d=WORKSHOP[key];return Math.floor(d.cost*Math.pow(d.mult,save[key].lvl));}
 function sumWorkshopLevels(){let total=0;for(const k of Object.keys(WORKSHOP))total+=save[k]?.lvl||0;return total;}
 function baseUpgradeCost(key){const d=UPGRADE[key];return Math.floor(d.cost*Math.pow(d.mult,levels[key]));}
@@ -867,9 +903,14 @@ function toggleAuto(){autoWave=!autoWave;el('btn-autowave').classList.toggle('on
 function togglePause(){if(gameOver)return;paused=!paused;$('txt-pause',paused?'▶ RESUME':'Ⅱ PAUSE');updateHUD(true);}
 function manualNext(){if(!gameOver&&!paused&&(waveState==='READY'||waveState==='COOLDOWN')){startWave(wave+1);}}
 el('btn-theme-gallery').onclick=openThemeGallery;el('btn-theme-close').onclick=closeThemeGallery;el('theme-modal').addEventListener('click',e=>{if(e.target===el('theme-modal'))closeThemeGallery();});el('theme-search').addEventListener('input',renderThemeGallery);el('btn-speed').onclick=cycleSpeed;el('btn-autowave').onclick=toggleAuto;el('btn-pause').onclick=togglePause;el('btn-next').onclick=manualNext;el('btn-new-run').onclick=reset;el('btn-restart').onclick=reset;el('btn-visit-workshop').onclick=()=>{el('gameover-modal').classList.add('hidden');selectTab('workshop');notify('Spend coins, then START NEW RUN on the battlefield');};el('tab-run').onclick=()=>selectTab('run');el('tab-workshop').onclick=()=>selectTab('workshop');el('tab-achievements').onclick=()=>selectTab('achievements');for(const k of ['attack','defense','utility'])el('sub-'+k).onclick=()=>selectSub(k);
-document.addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;const k=e.key.toLowerCase();if(k==='escape'&&!el('theme-modal').classList.contains('hidden')){e.preventDefault();closeThemeGallery();return;}if(!el('theme-modal').classList.contains('hidden'))return;if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(k===' '){e.preventDefault();togglePause();}else if(k==='1')selectSub('attack');else if(k==='2')selectSub('defense');else if(k==='3')selectSub('utility');else if(k==='4')selectTab('achievements');else if(k==='w')selectTab(currentTab==='workshop'?'run':'workshop');else if(k==='g')cycleSpeed();else if(k==='a')toggleAuto();else if(k==='n')manualNext();else if(k==='t')cycleTheme();else if(k==='r'&&gameOver)reset();});
+document.addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;const k=e.key.toLowerCase();if(k==='escape'&&!el('theme-modal').classList.contains('hidden')){e.preventDefault();closeThemeGallery();return;}if(!el('theme-modal').classList.contains('hidden'))return;if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(k===' '&&e.target.closest?.('button'))return;if(k===' '){e.preventDefault();togglePause();}else if(k==='1')selectSub('attack');else if(k==='2')selectSub('defense');else if(k==='3')selectSub('utility');else if(k==='4')selectTab('achievements');else if(k==='w')selectTab(currentTab==='workshop'?'run':'workshop');else if(k==='g')cycleSpeed();else if(k==='a')toggleAuto();else if(k==='n')manualNext();else if(k==='t')cycleTheme();else if(k==='r'&&gameOver)reset();});
 el('btn-export').onclick=()=>{const json=JSON.stringify({...save,format:'THE_TOWER_IDLE_SAVE_V1',exportedAt:new Date().toISOString()},null,2);const blob=new Blob([json],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='the-tower-workshop-save.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);notify('Workshop save exported');};
-el('btn-import').onclick=()=>el('import-file').click();el('import-file').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>100000)throw new Error('File too large');const data=JSON.parse(await f.text());if(!data||typeof data!=='object'||(!('coins' in data)&&!('baseDamage' in data)))throw new Error('Not a Tower save');if(!window.confirm('Import this save? It will REPLACE your current coins, Workshop levels, achievements and lifetime totals.'))return;save=validateImport(data);persist();renderWorkshop();updateHUD(true);notify('Save imported · restart to apply bonuses');}catch(err){notify('Import failed: '+err.message);}finally{e.target.value='';}});
+el('btn-import').onclick=()=>el('import-file').click();el('import-file').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>100000)throw new Error('File too large');const data=JSON.parse(await f.text());if(!data||typeof data!=='object'||(!('coins' in data)&&!('baseDamage' in data)))throw new Error('Not a Tower save');if(!window.confirm('Import this save? It will REPLACE your current coins, Workshop levels, achievements and lifetime totals.'))return;save=validateImport(data);const saved=persist();renderWorkshop();updateHUD(true);notify(saved?'Save imported · restart to apply bonuses':'Imported for this session only. Saving unavailable; Export Save to keep progress.');}catch(err){notify('Import failed: '+err.message);}finally{e.target.value='';}});
+el('btn-recovery-dismiss').onclick=()=>el('save-warning').classList.add('hidden');
+el('btn-recovery-download').onclick=()=>{
+  if(recoveryRaw===null)return;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([recoveryRaw],{type:'application/octet-stream'}));a.download='the-tower-original-save.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
 document.addEventListener('visibilitychange',()=>{lastFrame=0;accumulator=0;});
 applyTheme(loadTheme(),true);loadSave();resize();reset();requestAnimationFrame(gameLoop);
 // Test-only read interface: no mutation exposure in the UI.
