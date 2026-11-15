@@ -46,6 +46,7 @@ Touch controls are available in the interface.
 - Permanent Workshop progress is stored locally in your browser (key `THE_TOWER_IDLE_SAVE_V1`).
 - Use the game's **Export Save** and **Import Save** features when changing browsers, devices, or site origins.
 - Browser storage is not synced across devices automatically. Clearing browser data can delete the save.
+- If stored save contents can be retrieved but not understood, a recovery warning offers the exact original as a download. The game backs it up under a unique `THE_TOWER_IDLE_SAVE_V1_RECOVERY_…` browser-storage key before allowing fresh progress to save. If storage cannot be read or the backup fails, saving stays disabled to protect the original; use **Export Save** for temporary progress and reload to retry. If storage cannot be read at all, the original cannot be downloaded either. Keep recovery downloads for troubleshooting; they may need repair before they can be imported.
 
 ## Repository contents
 - `index.html`: Current playable V1.5 browser game
