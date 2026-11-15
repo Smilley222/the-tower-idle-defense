@@ -1,5 +1,14 @@
 # Changelog
 
+## V1.5 — theme gallery, achievements and economy pass
+- Added a six-theme gallery with search and live previews (replaces the theme dropdown); press **T** to cycle or open the gallery.
+- Added an **Achievements** tab with 8 milestones that award bonus Coins; rewards save immediately and never reset.
+- Added temporary **upgrade deals** (25% off, 3 waves) with a deal banner and discounted price display.
+- Added lifetime totals (`totalKills`, `totalWaves`) and achievement flags to the save, with backward-compatible import.
+- Rebalanced Workshop costs and the Cash/Coins economy, and added live Cash/kill and next-wave coin previews.
+- Improved mobile layout: larger touch targets, scrollable sidebar and a compact theme button.
+- Hardened save import validation for the new fields.
+
 ## V1.1 — playable browser demo
 - Corrected simulation time scaling for 1×, 2× and 4×.
 - Added pause / resume and manual **Next Wave** control.
