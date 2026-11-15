@@ -2,7 +2,7 @@
 
 A neon sci-fi idle/incremental tower-defense browser game. Defend a central tower, buy upgrades with in-run Cash, collect Coins on defeat, and improve the permanent Workshop for your next run.
 
-**Current release:** V1.1  
+**Current release:** V1.5  
 **Platforms:** Desktop browser (including Ubuntu/Firefox) and mobile browsers  
 **Stack:** HTML5 Canvas, vanilla JavaScript, CSS  
 **Owner:** Geo / Smilley222
@@ -21,6 +21,9 @@ https://smilley222.github.io/the-tower-idle-defense/
 - Defeating enemies gives **Cash** for temporary Attack, Defense, and Utility upgrades.
 - When the tower falls, earn **Coins** based on your wave and kills.
 - Spend Coins on permanent Workshop upgrades. These apply **starting with the next run**.
+- Unlock achievements automatically for bonus Coins; rewards are saved immediately.
+- Watch for temporary upgrade **deals** (25% off for 3 waves) during a run.
+- Open the **Theme Gallery** to search and preview the six visual themes.
 - Toggle Auto Wave or manually start the next wave after the current one ends.
 
 ## Keyboard shortcuts
@@ -32,6 +35,9 @@ https://smilley222.github.io/the-tower-idle-defense/
 | N | Start next wave when ready |
 | W | Switch Run / Workshop |
 | 1, 2, 3 | Attack / Defense / Utility upgrades |
+| 4 | Achievements |
+| T | Cycle visual themes |
+| Esc | Close the theme gallery |
 | R | Restart after game over |
 
 Touch controls are available in the interface.
@@ -42,14 +48,14 @@ Touch controls are available in the interface.
 - Browser storage is not synced across devices automatically. Clearing browser data can delete the save.
 
 ## Repository contents
-- `index.html`: Current playable V1.1 browser game
+- `index.html`: Current playable V1.5 browser game
 - `archive/the_tower_defense_v1.html`: Preserved initial implementation
 - `docs/GAME_DESIGN.md`: Game design overview
 - `docs/ROADMAP.md`: Planned development
 - `CHANGELOG.md`: Release history
 
 ## Status
-V1.1 includes wave controls, fixed game-speed scaling, pause, responsive layout, keyboard shortcuts, a Workshop flow and save transfer. Boss encounters, prestige, offline progress, and controller support are planned, **not implemented**.
+V1.5 includes everything from V1.1 plus a six-theme gallery with search and previews, responsive touch-friendly controls, achievements with bonus Coins, temporary upgrade deals, and a rebalanced Cash/Coins/Workshop economy. Boss encounters, living-tower evolution, dynamic events, prestige, offline progress, and controller support are planned, **not implemented**.
 
 ## Rights
 Copyright © Geo / Smilley222. All rights reserved. No open-source license has been granted.

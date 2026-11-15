@@ -45,7 +45,12 @@ Upgrade cost formula: `floor(baseCost × costMultiplier^level)`, subject to caps
 **Permanent Workshop:** Base Damage, Base Health, Base Health Regen, Base Cash Bonus, Base Coin Bonus, Starting Cash. Workshop upgrades are purchased with Coins and apply to the next run.
 
 ## Interface
-Responsive battlefield and controls with Wave, Enemies, Cash, Coins and Tower Integrity HUD. Round Upgrade tabs, Workshop, speed control, auto-wave toggle, pause and game-over summary.
+Responsive battlefield and controls with Wave, Enemies, Cash, Coins and Tower Integrity HUD. Round Upgrade tabs, Workshop, Achievements, speed control, auto-wave toggle, pause and game-over summary. A theme gallery provides search and previews across six visual themes.
+
+## Progression extras
+- **Achievements:** eight milestones (kills, waves, clears, Workshop levels, Coin vault) award bonus Coins and persist in the save.
+- **Upgrade deals:** an occasional 25% discount on one run upgrade for 3 waves.
+- **Wave clear rewards:** `max(2, floor((3 + wave × 1.1) × Coin Bonus))` Coins per cleared wave.
 
 ## Visual direction
 Dark sci-fi / neon cyberpunk: near-black background, cyan tower, magenta/purple/yellow enemies, glowing trails, hit feedback and a subtle grid.
@@ -53,5 +58,5 @@ Dark sci-fi / neon cyberpunk: near-black background, cyan tower, magenta/purple/
 ## Technical design
 Pure client-side HTML/Canvas/JavaScript, browser localStorage for Workshop progress (`THE_TOWER_IDLE_SAVE_V1`), fixed-step simulation, no external engine.
 
-## Future ideas (not part of V1.1)
-Bosses, new abilities, prestige, achievements, audio, offline progress and tower skins. Gamepad/controller support is planned separately.
+## Future ideas (not implemented)
+Bosses, living-tower evolution, dynamic events, new abilities, prestige, audio, offline progress and tower skins. Gamepad/controller support is planned separately.
