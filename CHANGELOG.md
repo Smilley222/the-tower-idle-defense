@@ -1,19 +1,13 @@
 # Changelog
 
-## V1.1 — playable browser demo
-- Corrected simulation time scaling for 1×, 2× and 4×.
-- Added pause / resume and manual **Next Wave** control.
-- Added keyboard shortcuts alongside touch controls.
-- Improved responsive UI and combat feedback.
-- Preserved and validated Workshop save data via `THE_TOWER_IDLE_SAVE_V1`.
-- Added Workshop save export/import.
-- Allowed spending earned Coins after game over before starting the next run.
-- Applied Workshop upgrades to subsequent runs rather than mid-run.
-- Added personal best wave tracking.
+## V1.6 — ACID OVERDRIVE (development)
+- Started a dedicated feature branch from the existing `Game` baseline.
+- Added a psychedelic cosmic-arcade visual skin: ultraviolet atmosphere, acid-neon palette, dimensional gradients and refreshed interface surfaces.
+- Kept the initial pass presentation-only to protect combat behavior and existing save data.
+- Added reduced-motion handling for the new ambient effects.
+- Reconciled project documentation around the V1.6 direction and implementation sequence.
 
-## V1.0 — initial prototype
-- Single central auto-firing tower.
-- Normal, Fast and Tank enemy waves.
-- Cash-based in-run Attack, Defense and Utility upgrades.
-- Permanent Coin-based Workshop progression.
-- Canvas combat visuals and neon UI.
+Gameplay additions (bosses, new enemy behaviors, abilities, offline progression and expanded automation) remain planned until implemented and verified.
+
+## Earlier releases
+See repository history for the existing V1.5-era game baseline and earlier release notes.
