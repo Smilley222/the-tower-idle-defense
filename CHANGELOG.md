@@ -2,7 +2,8 @@
 
 ## V1.6 — ACID OVERDRIVE (development)
 - Started a dedicated feature branch from the existing `Game` baseline.
-- Added a psychedelic cosmic-arcade visual skin: ultraviolet atmosphere, acid-neon palette, dimensional gradients and refreshed interface surfaces.
+- Added **Acid Overdrive** as the seventh visual theme and the new default: ultraviolet void, acid-neon palette, a slow liquid tunnel that warps harder as Tower Integrity drops, and eye-shaped enemies.
+- The other six themes are unchanged from V1.5. A saved theme is kept, except Obsidian Forge (the old automatic default), which switches to Acid Overdrive once.
 - Kept the initial pass presentation-only to protect combat behavior and existing save data.
 - Added reduced-motion handling for the new ambient effects.
 - Reconciled project documentation around the V1.6 direction and implementation sequence.
