@@ -13,7 +13,7 @@ The `Game` branch is the existing playable baseline. Repository documentation pr
 | 4 | Boss encounters with readable telegraphs and phase changes | Planned |
 | 5 | Active abilities with cooldowns and clear tactical feedback | Planned |
 | 6 | Workshop evolution, automation and offline progression safeguards | Planned |
-| 7 | Achievements, balancing, accessibility and performance pass | Planned |
+| 7 | More achievements, balancing, accessibility and performance pass | Planned |
 
 ## Implementation order
 1. Establish a visual-only baseline without touching simulation or save logic.

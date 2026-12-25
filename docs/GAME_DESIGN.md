@@ -18,6 +18,11 @@ The tower is the player's central defensive anchor. Existing stats include Damag
 
 Permanent Workshop upgrades persist between runs using the existing browser save system. Preserve the current save key and data shape unless a separately tested migration is introduced.
 
+## Progression extras
+- **Achievements:** eight milestones (kills, waves, clears, Workshop levels, Coin vault) award bonus Coins and persist in the save.
+- **Upgrade deals:** an occasional 25% discount on one run upgrade for 3 waves.
+- **Wave clear rewards:** `max(2, floor((3 + wave × 1.1) × Coin Bonus))` Coins per cleared wave.
+
 ## Existing enemy baseline
 The documented baseline includes Normal, Fast and Tank enemy archetypes. New archetypes and boss encounters are proposed V1.6 gameplay additions, not assumed shipped features.
 
