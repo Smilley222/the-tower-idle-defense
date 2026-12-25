@@ -1,55 +1,57 @@
 # THE TOWER — Idle Defense
 
-A neon sci-fi idle/incremental tower-defense browser game. Defend a central tower, buy upgrades with in-run Cash, collect Coins on defeat, and improve the permanent Workshop for your next run.
+A browser-based idle / incremental tower-defense game. Defend a central tower, buy in-run upgrades with Cash, earn Coins, and strengthen permanent Workshop upgrades between runs.
 
-**Current release:** V1.1  
-**Platforms:** Desktop browser (including Ubuntu/Firefox) and mobile browsers  
+**Active development branch:** `feature/acid-overdrive-v16`  
+**Baseline:** `Game` branch (existing V1.5-era playable build)  
+**V1.6 direction:** **ACID OVERDRIVE** — psychedelic cosmic arcade, ultraviolet voids, liquid neon, strange dimensional enemies, and readable tactical controls.  
+**Platforms:** Desktop and mobile browsers  
 **Stack:** HTML5 Canvas, vanilla JavaScript, CSS  
 **Owner:** Geo / Smilley222
 
 ## Play
-Open [index.html](index.html) in a modern browser. The game is client-side, with no build step or dependency installation.
 
-For public hosting, enable **GitHub Pages** in **Settings → Pages → Build and deployment → Deploy from a branch**. Choose the `Game` branch and `/(root)` folder, then save. Once GitHub reports deployment, the intended public link is:
-https://smilley222.github.io/the-tower-idle-defense/
+Open [index.html](index.html) in a modern browser. The game is client-side and has no build step or dependency installation.
 
-**Note:** GitHub Pages deployment is a separate setting. Uploading this repository does not by itself confirm that Pages is live.
+For public hosting, enable GitHub Pages in **Settings → Pages → Build and deployment → Deploy from a branch**. Choose the `Game` branch and `/(root)` folder. A Pages URL is not proof of deployment until GitHub confirms it.
 
-## How to play
-- The central tower fires at enemies automatically.
-- Enemies approach from the edges in waves.
-- Defeating enemies gives **Cash** for temporary Attack, Defense, and Utility upgrades.
-- When the tower falls, earn **Coins** based on your wave and kills.
-- Spend Coins on permanent Workshop upgrades. These apply **starting with the next run**.
-- Toggle Auto Wave or manually start the next wave after the current one ends.
+## Core loop
 
-## Keyboard shortcuts
-| Key | Action |
-| --- | --- |
-| Space | Pause / resume |
-| G | Cycle 1× → 2× → 4× |
-| A | Toggle Auto Wave |
-| N | Start next wave when ready |
-| W | Switch Run / Workshop |
-| 1, 2, 3 | Attack / Defense / Utility upgrades |
-| R | Restart after game over |
+- The central tower automatically attacks incoming enemies.
+- Enemies approach from the battlefield edges in waves.
+- Defeating enemies gives run-only Cash for temporary upgrades.
+- Coins support permanent Workshop progression.
+- Auto Wave, manual wave starts, pause and speed controls support active and idle-friendly play.
 
-Touch controls are available in the interface.
+## V1.6 visual direction
 
-## Saves
-- Permanent Workshop progress is stored locally in your browser (key `THE_TOWER_IDLE_SAVE_V1`).
-- Use the game's **Export Save** and **Import Save** features when changing browsers, devices, or site origins.
-- Browser storage is not synced across devices automatically. Clearing browser data can delete the save.
+- Deep ultraviolet / near-black cosmic environments.
+- Acid cyan, hot magenta, radioactive lime and spectral violet accents.
+- Slow ambient gradients and restrained atmospheric motion.
+- Existing battlefield, HUD, upgrade panels and controls receive the new visual skin.
+- Readability, reduced-motion preferences and lightweight browser performance take priority over visual noise.
 
-## Repository contents
-- `index.html`: Current playable V1.1 browser game
-- `archive/the_tower_defense_v1.html`: Preserved initial implementation
-- `docs/GAME_DESIGN.md`: Game design overview
-- `docs/ROADMAP.md`: Planned development
-- `CHANGELOG.md`: Release history
+## Compatibility and saves
 
-## Status
-V1.1 includes wave controls, fixed game-speed scaling, pause, responsive layout, keyboard shortcuts, a Workshop flow and save transfer. Boss encounters, prestige, offline progress, and controller support are planned, **not implemented**.
+The V1.6 visual pass is presentation-only: it does not intentionally change combat formulas, progression, input bindings or save structure. Existing browser saves should remain compatible. Use the in-game Export Save / Import Save controls when moving between browsers or devices.
+
+## Repository notes
+
+- `index.html`: playable browser game
+- `arcade.html`: GEO Arcade integration page
+- `archive/`: preserved earlier implementation(s)
+- `docs/GAME_DESIGN.md`: design overview
+- `docs/ROADMAP.md`: milestone plan
+- `CHANGELOG.md`: release history
+
+## Development rules
+
+1. Preserve the existing vanilla JS / Canvas architecture unless a measured need justifies change.
+2. Keep the game usable on modest hardware, including the ThinkPad T420.
+3. Verify combat, wave controls, pause, speed, Workshop, save import/export and responsive layouts after gameplay changes.
+4. Keep visual effects optional or restrained when reduced motion is requested.
+5. Update the design docs and changelog with each milestone.
 
 ## Rights
+
 Copyright © Geo / Smilley222. All rights reserved. No open-source license has been granted.
