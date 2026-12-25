@@ -251,108 +251,24 @@
     .theme-quick{margin-top:5px;font-size:9px;font-weight:650;letter-spacing:.05em;color:var(--muted)}
     @media(max-width:760px){.theme-row{margin-top:7px;padding:5px 8px}.theme-picker{min-height:30px}.theme-quick{display:none}}
     @media(max-height:610px) and (min-width:761px){.brand{padding-top:12px;padding-bottom:9px}.theme-row{margin-top:7px;padding:5px 8px}.resources{margin-top:7px}}
-  
-    /* V1.6 ACID OVERDRIVE — psychedelic cosmic-arcade art direction.
-       Presentation-only layer: preserves the existing simulation, HUD, saves and controls. */
-    :root {
-      --bg:#080411; --panel:#160d27; --edge:#59306d; --muted:#b6a0c9; --text:#fff2ff;
-      --cyan:#55ffe1; --magenta:#ff3bd4; --gold:#f5ff62; --green:#9dff70; --purple:#b879ff;
-      --acid-void:#080411; --acid-violet:#32105b; --acid-pink:#ff35d2; --acid-cyan:#36ffe4;
-    }
-    html,body { background:var(--acid-void); color:var(--text); }
-    body {
-      background:
-        radial-gradient(ellipse at 18% 12%,#7c1ab333,transparent 34%),
-        radial-gradient(ellipse at 83% 78%,#00e9d022,transparent 38%),
-        #080411;
-    }
-    .stage {
-      background:
-        radial-gradient(ellipse at 50% 48%,#39105b 0%,#160d32 38%,#090617 76%,#05030b 100%);
-      isolation:isolate;
-    }
-    .stage::before {
-      background:
-        radial-gradient(circle at 50% 50%,transparent 0 22%,#08041122 55%,#030208aa 100%),
-        repeating-linear-gradient(0deg,#ff4cda08 0 1px,transparent 1px 5px),
-        linear-gradient(90deg,#65ffe20c 1px,transparent 1px),
-        linear-gradient(#ff48dc0b 1px,transparent 1px);
-      background-size:auto,auto,64px 64px,64px 64px;
-      box-shadow:inset 0 0 130px #030108;
-      animation:acid-drift 18s ease-in-out infinite alternate;
-    }
-    .stage::after {
-      content:""; position:absolute; inset:-20%; z-index:0; pointer-events:none;
-      background:
-        radial-gradient(ellipse at 24% 34%,#ff36d21b,transparent 27%),
-        radial-gradient(ellipse at 76% 68%,#38ffe31a,transparent 30%),
-        conic-gradient(from 40deg at 50% 50%,transparent,#9c36ff0b,transparent,#ff39c50b,transparent);
-      filter:blur(16px); animation:acid-swirl 34s linear infinite;
-    }
-    #gameCanvas { position:relative; z-index:1; filter:saturate(1.32) contrast(1.04); }
-    .sidebar {
-      background:
-        radial-gradient(ellipse at 92% 0%,#8d25a52a,transparent 35%),
-        linear-gradient(158deg,#1b1030 0%,#120b22 52%,#0b0715 100%);
-      border-left-color:#713b83; box-shadow:-12px 0 50px #0009;
-    }
-    .brand {
-      background:
-        radial-gradient(ellipse at 95% 0%,#ff3bd42b,transparent 48%),
-        radial-gradient(ellipse at 0% 100%,#36ffe315,transparent 54%);
-      border-bottom-color:#59306d;
-    }
-    .eyebrow,.micro { text-shadow:0 0 12px #55ffe155; }
-    .brand h1 { text-shadow:0 0 10px #ff3bd455,0 0 28px #55ffe133; }
-    .brand h1 em { color:#55ffe1; }
-    .badge { color:#ff8ae9;border-color:#ff3bd477;background:#ff3bd415;box-shadow:0 0 18px #ff3bd415; }
-    .tile,.control,.status-banner,.health-card {
-      background:rgba(18,8,33,.84);border-color:#78458b99;
-      box-shadow:0 8px 28px #0008,inset 0 1px #ffffff10,0 0 18px #a32db00c;
-    }
-    .control:hover,.save-actions button:hover { border-color:#55ffe1;box-shadow:0 0 16px #55ffe133; }
-    .next-btn {
-      color:#10051b;background:linear-gradient(110deg,#55ffe1,#c5ff69 48%,#ff70dd);
-      box-shadow:0 0 18px #55ffe155,0 0 38px #ff3bd422;
-    }
-    .health-track { background:#1d1030;border-color:#70418b; }
-    .health-fill { background:linear-gradient(90deg,#ff3bd4,#b879ff 42%,#55ffe1 78%,#c5ff69);box-shadow:0 0 14px #55ffe177; }
-    .tabs,.subtabs { background:transparent; }
-    .tab,.subtab {
-      background:linear-gradient(145deg,#211333,#130c22);border-color:#58366e;color:#c0a8d5;
-    }
-    .tab.active,.subtab.active {
-      color:#55ffe1;border-color:#55ffe1;
-      background:linear-gradient(130deg,#153b43,#351343);
-      box-shadow:inset 0 0 20px #55ffe11a,0 0 14px #55ffe11a;
-    }
-    .upgrade {
-      background:linear-gradient(125deg,#211331,#151024 70%,#1b102a);
-      border-color:#56336d;box-shadow:inset 0 1px #ffffff08;
-    }
-    .upgrade:hover { border-color:#ff61df;box-shadow:0 0 18px #ff3bd41a; }
-    .buy-btn {
-      color:#66ffe7;background:linear-gradient(135deg,#153c43,#25203e);
-      border-color:#55ffe188;
-    }
-    .buy-btn:hover:not(:disabled) { background:linear-gradient(135deg,#1d5c60,#3b2056); }
-    .buy-btn.purple-buy { color:#e0bdff;background:#301744;border-color:#bd79ff99; }
-    .footer { background:#0c0717;border-top-color:#59306d; }
-    .statrow>div { background:#1b102b;border-color:#52336a; }
-    .workshop-summary { background:#28143b;border-color:#a64bc4;color:#f0caff; }
-    .save-actions button { background:#201331;border-color:#644078;color:#d9c5ee; }
-    .modal-box {
-      background:radial-gradient(ellipse at top,#40134a 0%,#1a102d 72%);
-      border-color:#ff3bd4;box-shadow:0 0 70px #ff3bd433,0 20px 80px #000b;
-    }
-    .toast { background:#211033;border-color:#55ffe1;box-shadow:0 0 24px #55ffe122,0 8px 30px #000a; }
-    @keyframes acid-drift { from { background-position:0 0,0 0,0 0,0 0; } to { background-position:0 0,0 0,32px 18px,-18px 32px; } }
-    @keyframes acid-swirl { to { transform:rotate(360deg) scale(1.08); } }
-    @media(prefers-reduced-motion:reduce) {
-      .stage::before,.stage::after { animation:none!important; }
-      #gameCanvas { filter:none; }
-    }
 
+    /* V1.6 ACID OVERDRIVE: scoped to its own theme so the other six stay untouched. */
+    body[data-theme="acid"]{
+      --bg:#080411;--panel:#160d27;--edge:#59306d;--muted:#b9a4cc;--text:#fff2ff;
+      --cyan:#55ffe1;--magenta:#ff3bd4;--gold:#f5ff62;--green:#9dff70;--purple:#c896ff;
+      --shell-bg:radial-gradient(ellipse at 92% 0%,#8d25a53d,transparent 42%),linear-gradient(158deg,#1f1137 0%,#130b24 52%,#0b0715 100%);
+      --stage-bg:radial-gradient(ellipse at 50% 48%,#39105b 0%,#160d32 38%,#090617 76%,#05030b 100%);
+      --brand-bg:radial-gradient(ellipse at 95% 0%,#ff3bd440,transparent 52%),radial-gradient(ellipse at 0% 100%,#36ffe322,transparent 56%);
+      --glass-bg:rgba(18,8,33,.84);--glass-border:#8b4fa299;--grid-color:#ff48dc08;
+      --tab-bg:#1d112f;--tab-active:linear-gradient(130deg,#12454a,#48175a);
+      --card-bg:linear-gradient(125deg,#26143a,#160f26 72%,#1f1230);--card-border:#5f3878;
+      --button-bg:#173a47;--button-border:#55ffe188;--footer-bg:#0c0717;--focus-glow:#ff3bd455;
+    }
+    body[data-theme="acid"] .brand h1{text-shadow:2px 0 #ff3bd47a,-2px 0 #36ffe35c,0 0 30px #ff3bd455}
+    body[data-theme="acid"] .badge{color:#ff9aec;border-color:#ff3bd488;background:#ff3bd41c}
+    body[data-theme="acid"] .next-btn{color:#10051b;background:linear-gradient(110deg,#55ffe1,#c5ff69 48%,#ff70dd)}
+    body[data-theme="acid"] .health-fill{background:linear-gradient(90deg,#ff3bd4,#b879ff 42%,#55ffe1 78%,#c5ff69)}
+    body[data-theme="acid"] .restart:not(.secondary){background:linear-gradient(110deg,#55ffe1,#c5ff69);color:#10051b}
   </style>
 </head>
 <body>
@@ -388,8 +304,8 @@
   </main>
   <aside class="sidebar" aria-label="Tower upgrades and workshop">
     <header class="brand">
-      <div class="brand-row"><div><div class="eyebrow" id="theme-signal">OBSIDIAN FORGE // CORE DEFENSE</div><h1>THE <em>TOWER</em></h1><small id="theme-tagline">ENDLESS DEFENSE · SINGLE TOWER</small></div><div class="badge">V1.5</div></div>
-      <div class="theme-row"><span class="theme-label">◈ Visual theme</span><div class="picker-wrap"><select class="theme-picker" id="theme-select" aria-label="Choose the visual theme"><option value="forge">◈ Obsidian Forge</option><option value="frost">❄ Arctic Signal</option><option value="neon">✦ Neon Classic</option><option value="cyber">⚡ Cyberpunk 2099</option><option value="hiphop">♫ Hip-Hop / Boom Bap</option><option value="vintage">▣ Vintage Arcade</option></select></div></div><div id="theme-note" class="theme-note">Forged in shadow · molten amber</div>
+      <div class="brand-row"><div><div class="eyebrow" id="theme-signal">OBSIDIAN FORGE // CORE DEFENSE</div><h1>THE <em>TOWER</em></h1><small id="theme-tagline">ENDLESS DEFENSE · SINGLE TOWER</small></div><div class="badge">V1.6</div></div>
+      <div class="theme-row"><span class="theme-label">◈ Visual theme</span><div class="picker-wrap"><select class="theme-picker" id="theme-select" aria-label="Choose the visual theme"><option value="acid">◉ Acid Overdrive</option><option value="forge">◈ Obsidian Forge</option><option value="frost">❄ Arctic Signal</option><option value="neon">✦ Neon Classic</option><option value="cyber">⚡ Cyberpunk 2099</option><option value="hiphop">♫ Hip-Hop / Boom Bap</option><option value="vintage">▣ Vintage Arcade</option></select></div></div><div id="theme-note" class="theme-note">Forged in shadow · molten amber</div>
       <div class="resources">
         <div class="resource"><div class="micro">Run cash</div><div class="value green" id="hud-cash">$0</div></div>
         <div class="resource"><div class="micro">◈ Coin vault</div><div class="value gold" id="hud-coins">0</div></div>
@@ -431,11 +347,12 @@
 <script>
 (() => {
 'use strict';
-// THE TOWER V1.4 — six switchable themes, wave control, clocks, offline.
+// THE TOWER V1.6 — seven switchable themes, wave control, clocks, offline.
 // Reuses the original save key and six Workshop upgrade names for compatibility.
 const SAVE_KEY = 'THE_TOWER_IDLE_SAVE_V1';
 const THEME_KEY = 'THE_TOWER_VISUAL_THEME_V1'; // V1.2 key retained for upgrade compatibility
 const PALETTES = Object.freeze({
+  acid:{name:'Acid Overdrive',signal:'ACID OVERDRIVE // PSYCHEDELIC NIGHTMARE',meta:'#080411',bg:'#080411',grid:'rgba(255,72,220,.05)',center:'#7c1ab33d',rangeFill:'#55ffe109',rangeStroke:'#55ffe15c',rings:'#ff3bd466',shock:'245,255,98',normal:'#ff4fd8',fast:'#f5ff62',tank:'#c08aff',enemyFill:'#2a0b33',tankFill:'#2a1552',shot:'#ffffff',accent:'#55ffe1',spark:'#9dff70',towerFill:'#1a0d30',towerBody:'#eafff9',hit:'#ff4b7d',healing:'#9dff70',tagline:'THE WALLS ARE BREATHING · HOLD THE CORE'},
   forge:{name:'Obsidian Forge',signal:'OBSIDIAN FORGE // CORE DEFENSE',meta:'#080c13',bg:'#0b1018',grid:'rgba(184,138,86,.15)',center:'#85512533',rangeFill:'#ffc27a09',rangeStroke:'#ffc27a4c',rings:'#e0a15d53',shock:'196,143,255',normal:'#fb6b77',fast:'#ffc27a',tank:'#ae94ff',enemyFill:'#2c1822',tankFill:'#2d2341',shot:'#fff0c9',accent:'#ffc27a',spark:'#ffc27a',towerFill:'#27252b',towerBody:'#fff2db',hit:'#ff687f',healing:'#76f1c8'},
   frost:{name:'Arctic Signal',signal:'ARCTIC SIGNAL // ICEBOUND DEFENSE',meta:'#061722',bg:'#061923',grid:'rgba(128,220,247,.14)',center:'#4ac9e52b',rangeFill:'#76eeff0b',rangeStroke:'#76eeff54',rings:'#76eeff50',shock:'169,184,255',normal:'#ff81ac',fast:'#a1f8df',tank:'#b2b6ff',enemyFill:'#133748',tankFill:'#25335c',shot:'#ffffff',accent:'#76eeff',spark:'#76eeff',towerFill:'#183341',towerBody:'#e2fbff',hit:'#ff719f',healing:'#8ef6cf'},
   neon:{name:'Neon Classic',signal:'NEON DEFENSE NETWORK // IDLE PROTOCOL',meta:'#070b13',bg:'#070c15',grid:'rgba(64,106,134,.15)',center:'#10405a25',rangeFill:'#00edff07',rangeStroke:'#00edff35',rings:'#28b9db44',shock:'183,115,255',normal:'#ff3079',fast:'#ffc94f',tank:'#a780ff',enemyFill:'#190f25',tankFill:'#241a43',shot:'#e1ffff',accent:'#00edff',spark:'#00edff',towerFill:'#101b2b',towerBody:'#d5feff',hit:'#ff648c',healing:'#49ffa6'}
@@ -443,23 +360,26 @@ const PALETTES = Object.freeze({
   ,hiphop:{name:'Hip-Hop / Boom Bap',signal:'STREET FREQUENCY // BOOM BAP DEFENSE',meta:'#161623',bg:'#101322',grid:'rgba(255,218,89,.095)',center:'#df4a6422',rangeFill:'#ffdc780e',rangeStroke:'#f9ca4b60',rings:'#40d7b376',shock:'255,210,91',normal:'#ff7352',fast:'#68e6cb',tank:'#ca8dff',enemyFill:'#321c32',tankFill:'#3c244a',shot:'#fcf2c2',accent:'#ffda65',spark:'#4be1bc',towerFill:'#30283c',towerBody:'#ffdb72',hit:'#ff5d75',healing:'#4be1bc',tagline:'VINYL POWER · CONCRETE BATTLES · 1994'}
   ,vintage:{name:'Vintage Arcade',signal:'RETRO DEFENSE SYSTEM // EST. 1984',meta:'#201d16',bg:'#15170e',grid:'rgba(211,199,113,.13)',center:'#caa85c13',rangeFill:'#cbab4b0e',rangeStroke:'#e5d08b54',rings:'#d8bc6c62',shock:'248,202,109',normal:'#df8f5a',fast:'#e9d58b',tank:'#a4bf87',enemyFill:'#342b24',tankFill:'#343828',shot:'#fff0ad',accent:'#e8ce88',spark:'#e8cc6c',towerFill:'#302f23',towerBody:'#e7d29e',hit:'#db795b',healing:'#a8c686',tagline:'ORIGINAL MACHINE · HIGH SCORE CHASE · 1984'}
 });
-let activeTheme='forge';
+let activeTheme='acid';
 function palette(){return PALETTES[activeTheme];}
-function loadTheme(){try{return localStorage.getItem(THEME_KEY)||'forge';}catch{return 'forge';}}
+const ACID_INTRO_KEY = 'THE_TOWER_ACID_INTRO_V16';
+// V1.5 saved 'forge' for everyone on load, so it doesn't mean the player chose it.
+// Show Acid once in that case. Any other saved theme, and every later pick, is kept.
+function loadTheme(){try{const saved=localStorage.getItem(THEME_KEY),seen=localStorage.getItem(ACID_INTRO_KEY);if(!seen)localStorage.setItem(ACID_INTRO_KEY,'1');return !saved||(!seen&&saved==='forge')?'acid':saved;}catch{return 'acid';}}
 function applyTheme(name,quiet=false){
-  activeTheme=Object.hasOwn(PALETTES,name)?name:'forge';
+  activeTheme=Object.hasOwn(PALETTES,name)?name:'acid';
   document.body.dataset.theme=activeTheme;
   document.getElementById('theme-select').value=activeTheme;
   document.getElementById('theme-signal').textContent=palette().signal;
   document.getElementById('theme-tagline').textContent=palette().tagline||'ENDLESS DEFENSE · SINGLE TOWER';
   document.getElementById('theme-note').textContent=THEME_NOTES[activeTheme];
-  document.title='THE TOWER // '+palette().name+' V1.5';
+  document.title='THE TOWER // '+palette().name+' V1.6';
   document.getElementById('browser-theme-color').content=palette().meta;
   if(typeof enemies!=='undefined'&&Array.isArray(enemies))for(const e of enemies)e.color=palette()[e.type==='fast'?'fast':e.type==='tank'?'tank':'normal'];
   try{localStorage.setItem(THEME_KEY,activeTheme);}catch{}
   if(!quiet)notify('Theme: '+palette().name);
 }
-const THEME_NOTES=Object.freeze({forge:'Forged in shadow · molten amber',frost:'Frosted steel · arctic holograms',neon:'Original electric cyan · synth grid',cyber:'Acid rain · megacity lights · glitches',hiphop:'Graffiti · vinyl decks · bass pulse',vintage:'CRT scanlines · amber arcade · 1984'});
+const THEME_NOTES=Object.freeze({acid:'Liquid neon · breathing void · it sees you',forge:'Forged in shadow · molten amber',frost:'Frosted steel · arctic holograms',neon:'Original electric cyan · synth grid',cyber:'Acid rain · megacity lights · glitches',hiphop:'Graffiti · vinyl decks · bass pulse',vintage:'CRT scanlines · amber arcade · 1984'});
 function cycleTheme(){const names=Object.keys(PALETTES);applyTheme(names[(names.indexOf(activeTheme)+1)%names.length]);}
 const WORKSHOP = Object.freeze({
   baseDamage:   { name:'Base Damage',        desc:'More projectile damage every run',       cost:10,mult:1.5,inc:2 },
@@ -578,8 +498,38 @@ function simulate(dt){clock+=dt;tower.hitFlash=Math.max(0,tower.hitFlash-dt);tow
  for(let i=shockwaves.length-1;i>=0;i--){const p=shockwaves[i];p.life-=dt;p.radius+=260*dt;if(p.life<=0)shockwaves.splice(i,1);}
 }
 function poly(x,y,r,n,rot=0){ctx.beginPath();for(let i=0;i<n;i++){const a=rot+i*Math.PI*2/n;if(i===0)ctx.moveTo(x+Math.cos(a)*r,y+Math.sin(a)*r);else ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);}ctx.closePath();}
+const calmMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+function eye(r,lid,color,look){ // almond eye that keeps watching the tower
+  ctx.beginPath();ctx.moveTo(-r,0);ctx.quadraticCurveTo(0,-r*lid,r,0);ctx.quadraticCurveTo(0,r*lid,-r,0);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.shadowBlur=0;ctx.fillStyle=color;ctx.beginPath();ctx.arc(Math.cos(look)*r*.22,Math.sin(look)*r*.16,r*.42,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#080411';ctx.beginPath();ctx.ellipse(Math.cos(look)*r*.28,Math.sin(look)*r*.2,r*.12,r*.32,0,0,Math.PI*2);ctx.fill();
+}
+function drawAcidVoid(w,h){
+  // A slow liquid tunnel around the tower. It warps harder as integrity drops. Drifts only, never flashes.
+  const t=calmMotion.matches?0:clock,dread=1-cap(tower.hp/tower.maxHp,0,1),reach=Math.hypot(w,h)*.56,n=11;
+  ctx.save();ctx.translate(tower.x,tower.y);
+  for(let i=n-1;i>=0;i--){
+    const depth=((i+t*.16)%n)/n,r=46+depth*depth*reach,warp=(.045+dread*.085)*r,fade=Math.min(1,depth*5)*Math.min(1,(1-depth)*4);
+    const hue=(286+Math.sin(t*.11+depth*5)*46+(i%2?-104:0)+dread*24)%360;
+    ctx.beginPath();
+    for(let k=0;k<=60;k++){
+      const a=k/60*Math.PI*2,q=r+Math.sin(a*3+t*.42+depth*7)*warp+Math.sin(a*5-t*.29+depth*11)*warp*.6;
+      if(k)ctx.lineTo(Math.cos(a)*q,Math.sin(a)*q);else ctx.moveTo(q,0);
+    }
+    ctx.closePath();ctx.lineWidth=3+depth*20;ctx.strokeStyle=`hsla(${hue},92%,58%,${(.085+dread*.05)*fade})`;ctx.stroke();
+    ctx.lineWidth=1.2;ctx.strokeStyle=`hsla(${hue},100%,72%,${.3*fade})`;ctx.stroke();
+  }
+  ctx.restore();
+  // Things in the dark that open their eyes as the tower breaks.
+  for(let i=0;i<7;i++){
+    const x=w*((i*.381+.09)%1),y=h*((i*.618+.17)%1),dx=tower.x-x,dy=tower.y-y;if(Math.hypot(dx,dy)<105)continue;
+    const open=cap(Math.sin(t*.35+i*2.1)*.5+dread*1.1,0,1);if(open<.04)continue;
+    ctx.save();ctx.translate(x,y);ctx.globalAlpha=.16+dread*.2;ctx.fillStyle='#1c0730';ctx.strokeStyle='#c08aff';ctx.lineWidth=1.5;eye(17+i%3*6,open*1.1,'#7a35b8',Math.atan2(dy,dx));ctx.restore();
+  }
+}
 function drawBackdrop(){
   const w=worldW,h=worldH,t=clock;
+  if(activeTheme==='acid'){drawAcidVoid(w,h);return;}
   if(activeTheme==='cyber'){
     // Distant city, holographic aerial rails, and acid rain over the defense zone.
     ctx.save();const horizon=h*.79;
@@ -644,7 +594,12 @@ function draw(){ctx.fillStyle=palette().bg;ctx.fillRect(0,0,worldW,worldH);
   ctx.save();ctx.beginPath();ctx.arc(tower.x,tower.y,tower.range,0,Math.PI*2);ctx.fillStyle=palette().rangeFill;ctx.fill();ctx.strokeStyle=palette().rangeStroke;ctx.lineWidth=1.2;ctx.setLineDash([7,7]);ctx.stroke();ctx.setLineDash([]);ctx.restore();
   ctx.save();ctx.translate(tower.x,tower.y);ctx.strokeStyle=palette().rings;ctx.lineWidth=2;for(let k=0;k<3;k++){ctx.beginPath();ctx.arc(0,0,35+k*13,(clock*.22+k)*Math.PI,((clock*.22+k)*Math.PI)+Math.PI*.65);ctx.stroke();}ctx.restore();
   for(const s of shockwaves){ctx.beginPath();ctx.arc(s.x,s.y,s.radius,0,Math.PI*2);ctx.strokeStyle=`rgba(${palette().shock},${s.life/.3*.7})`;ctx.lineWidth=3;ctx.stroke();}
-  for(const e of enemies){ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.phase*(e.type==='fast'?1.2:.12));ctx.shadowColor=e.color;ctx.shadowBlur=e.type==='tank'?15:10;ctx.fillStyle=e.type==='tank'?palette().tankFill:palette().enemyFill;ctx.strokeStyle=e.color;ctx.lineWidth=e.type==='tank'?3:2;if(activeTheme==='hiphop'){
+  for(const e of enemies){ctx.save();ctx.translate(e.x,e.y);ctx.rotate(activeTheme==='acid'?0:e.phase*(e.type==='fast'?1.2:.12));ctx.shadowColor=e.color;ctx.shadowBlur=e.type==='tank'?15:10;ctx.fillStyle=e.type==='tank'?palette().tankFill:palette().enemyFill;ctx.strokeStyle=e.color;ctx.lineWidth=e.type==='tank'?3:2;if(activeTheme==='acid'){
+    // Same three colors and sizes as ever, new silhouettes: spiked eye, dart eye, crawling many-legged eye.
+    const r=e.radius,look=Math.atan2(tower.y-e.y,tower.x-e.x),legs=e.type==='tank'?8:e.type==='fast'?2:6;
+    ctx.beginPath();for(let k=0;k<legs;k++){const a=(e.type==='fast'?look+Math.PI+(k-.5)*.7:k*Math.PI*2/legs)+Math.sin(e.phase*1.4+k)*.2,q=r*(e.type==='fast'?2:1.5);ctx.moveTo(Math.cos(a)*r*.7,Math.sin(a)*r*.7);ctx.quadraticCurveTo(Math.cos(a+.35)*r*1.2,Math.sin(a+.35)*r*1.2,Math.cos(a)*q,Math.sin(a)*q);}ctx.stroke();
+    if(e.type==='tank'){ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();ctx.stroke();eye(r*.78,1.25,e.color,look);}else eye(r*(e.type==='fast'?1.15:1.1),e.type==='fast'?1.1:1.55,e.color,look);
+  }else if(activeTheme==='hiphop'){
     const r=e.radius;ctx.beginPath();ctx.roundRect(-r,-r*.62,r*2,r*1.24,2);ctx.fill();ctx.stroke();
     ctx.shadowBlur=0;ctx.fillStyle=e.color;ctx.beginPath();ctx.arc(-r*.37,0,r*.25,0,Math.PI*2);ctx.arc(r*.37,0,r*.25,0,Math.PI*2);ctx.fill();
     ctx.fillStyle=palette().enemyFill;ctx.fillRect(-r*.08,-r*.36,r*.16,r*.72);
@@ -662,7 +617,11 @@ function draw(){ctx.fillStyle=palette().bg;ctx.fillRect(0,0,worldW,worldH);
   ctx.save();ctx.rotate(clock*.22);poly(0,0,27,6,Math.PI/6);ctx.fillStyle=palette().towerFill;ctx.strokeStyle=tower.hitFlash>0?'#fff':palette().accent;ctx.lineWidth=3;ctx.fill();ctx.stroke();ctx.restore();
   ctx.save();ctx.rotate(tower.angle);ctx.fillStyle=tower.hitFlash>0?palette().hit:palette().towerBody;ctx.strokeStyle=palette().spark;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(2,-6,27+tower.firePulse*20,12,4);ctx.fill();ctx.stroke();ctx.restore();
   ctx.save();ctx.rotate(-clock*.33);poly(0,0,12,4,Math.PI/4);ctx.shadowColor=palette().spark;ctx.shadowBlur=24;ctx.fillStyle=tower.hitFlash>0?'#fff':palette().accent;ctx.fill();ctx.restore();
-  if(activeTheme==='hiphop'){
+  if(activeTheme==='acid'){
+    ctx.save();ctx.rotate(-clock*.18);ctx.strokeStyle='#ff4fd8b0';ctx.lineWidth=2;
+    for(let k=0;k<6;k++){ctx.save();ctx.rotate(k*Math.PI/3);ctx.beginPath();ctx.moveTo(33,0);ctx.quadraticCurveTo(41,-8,48+Math.sin(clock*1.3+k)*4,Math.sin(clock*.9+k*2)*6);ctx.stroke();ctx.restore();}
+    ctx.restore();
+  }else if(activeTheme==='hiphop'){
     ctx.save();ctx.rotate(clock*.63);ctx.strokeStyle='#f5b65da0';ctx.lineWidth=2;
     for(let rr=37;rr<=47;rr+=5){ctx.beginPath();ctx.arc(0,0,rr,0,Math.PI*2);ctx.stroke();}
     for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.beginPath();ctx.moveTo(Math.cos(a)*39,Math.sin(a)*39);ctx.lineTo(Math.cos(a)*46,Math.sin(a)*46);ctx.stroke();}
