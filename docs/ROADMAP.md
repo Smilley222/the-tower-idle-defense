@@ -1,23 +1,34 @@
-# Development Roadmap
+# Development Roadmap — THE TOWER
 
-Current milestone: **V1.1 playable browser foundation**.
+## Baseline
+The `Game` branch is the existing playable baseline. Repository documentation previously lagged behind the V1.5-era game, so release labels and implemented features must be verified against source before being called shipped.
 
-| Version | Focus | Status |
+## V1.6 — ACID OVERDRIVE
+
+| Milestone | Focus | Status |
 | --- | --- | --- |
-| V1.1 | Correct speed, manual waves, pause, save portability, UX | Shipped |
-| V1.2 | Boss fights, additional enemy mechanics and graphics | Planned |
-| V1.3 | Expanded Workshop and achievements | Planned |
-| V1.4 | Offline rewards and idle automation with balance safeguards | Planned |
-| V1.5 | Controller/gamepad support and accessibility polish | Planned |
-| V2.0 | Prestige and advanced tower modules | Concept |
+| 1 | Visual skin: ultraviolet palette, cosmic atmosphere, readable neon HUD | In progress on feature branch |
+| 2 | Combat feel: tower glow, projectile trails, impact feedback, lightweight particles | Planned |
+| 3 | Enemy expansion: distinct silhouettes, behaviors and wave roles | Planned |
+| 4 | Boss encounters with readable telegraphs and phase changes | Planned |
+| 5 | Active abilities with cooldowns and clear tactical feedback | Planned |
+| 6 | Workshop evolution, automation and offline progression safeguards | Planned |
+| 7 | Achievements, balancing, accessibility and performance pass | Planned |
 
-## Release checklist for each version
-1. Verify early game waves and upgrade affordability.
-2. Verify 1×/2×/4× gameplay consistency.
-3. Test pause, manual waves, auto waves, death and restart.
-4. Test Workshop Coins and legacy save compatibility.
-5. Test on desktop Firefox and a mobile viewport.
-6. Update README and CHANGELOG before publishing.
+## Implementation order
+1. Establish a visual-only baseline without touching simulation or save logic.
+2. Verify the existing game still runs and saves correctly.
+3. Add combat presentation and enemy variety in isolated changes.
+4. Introduce bosses and abilities with explicit balancing.
+5. Expand idle systems only after economy and offline exploit safeguards are tested.
+6. Update README, design docs and changelog before release.
 
-## Future publishing
-The Tower can appear as a standalone GitHub Pages game and later link into the GEO Arcade collection.
+## Release checklist
+- [ ] Early waves and upgrade affordability verified.
+- [ ] 1× / 2× / 4× speed behavior verified.
+- [ ] Pause, manual waves, auto waves, death and restart verified.
+- [ ] Workshop and legacy save compatibility verified.
+- [ ] Export/import save verified.
+- [ ] Desktop Firefox and mobile viewport verified.
+- [ ] Reduced-motion behavior verified.
+- [ ] Documentation and changelog updated.
