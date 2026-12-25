@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#080c13" id="browser-theme-color">
-  <title>THE TOWER // Wave Control V1.5 · Coin Vault</title>
+  <title>THE TOWER // ACID OVERDRIVE V1.6</title>
   <style>
     :root { --bg:#070b13;--panel:#101827;--edge:#253447;--muted:#8996ae;--text:#f1f6ff;--cyan:#00edff;--magenta:#ff3079;--gold:#ffc94f;--green:#3bfba6;--purple:#a780ff;--font:system-ui,-apple-system,'Segoe UI',Arial,sans-serif }
     * {box-sizing:border-box}
@@ -251,6 +251,108 @@
     .theme-quick{margin-top:5px;font-size:9px;font-weight:650;letter-spacing:.05em;color:var(--muted)}
     @media(max-width:760px){.theme-row{margin-top:7px;padding:5px 8px}.theme-picker{min-height:30px}.theme-quick{display:none}}
     @media(max-height:610px) and (min-width:761px){.brand{padding-top:12px;padding-bottom:9px}.theme-row{margin-top:7px;padding:5px 8px}.resources{margin-top:7px}}
+  
+    /* V1.6 ACID OVERDRIVE — psychedelic cosmic-arcade art direction.
+       Presentation-only layer: preserves the existing simulation, HUD, saves and controls. */
+    :root {
+      --bg:#080411; --panel:#160d27; --edge:#59306d; --muted:#b6a0c9; --text:#fff2ff;
+      --cyan:#55ffe1; --magenta:#ff3bd4; --gold:#f5ff62; --green:#9dff70; --purple:#b879ff;
+      --acid-void:#080411; --acid-violet:#32105b; --acid-pink:#ff35d2; --acid-cyan:#36ffe4;
+    }
+    html,body { background:var(--acid-void); color:var(--text); }
+    body {
+      background:
+        radial-gradient(ellipse at 18% 12%,#7c1ab333,transparent 34%),
+        radial-gradient(ellipse at 83% 78%,#00e9d022,transparent 38%),
+        #080411;
+    }
+    .stage {
+      background:
+        radial-gradient(ellipse at 50% 48%,#39105b 0%,#160d32 38%,#090617 76%,#05030b 100%);
+      isolation:isolate;
+    }
+    .stage::before {
+      background:
+        radial-gradient(circle at 50% 50%,transparent 0 22%,#08041122 55%,#030208aa 100%),
+        repeating-linear-gradient(0deg,#ff4cda08 0 1px,transparent 1px 5px),
+        linear-gradient(90deg,#65ffe20c 1px,transparent 1px),
+        linear-gradient(#ff48dc0b 1px,transparent 1px);
+      background-size:auto,auto,64px 64px,64px 64px;
+      box-shadow:inset 0 0 130px #030108;
+      animation:acid-drift 18s ease-in-out infinite alternate;
+    }
+    .stage::after {
+      content:""; position:absolute; inset:-20%; z-index:0; pointer-events:none;
+      background:
+        radial-gradient(ellipse at 24% 34%,#ff36d21b,transparent 27%),
+        radial-gradient(ellipse at 76% 68%,#38ffe31a,transparent 30%),
+        conic-gradient(from 40deg at 50% 50%,transparent,#9c36ff0b,transparent,#ff39c50b,transparent);
+      filter:blur(16px); animation:acid-swirl 34s linear infinite;
+    }
+    #gameCanvas { position:relative; z-index:1; filter:saturate(1.32) contrast(1.04); }
+    .sidebar {
+      background:
+        radial-gradient(ellipse at 92% 0%,#8d25a52a,transparent 35%),
+        linear-gradient(158deg,#1b1030 0%,#120b22 52%,#0b0715 100%);
+      border-left-color:#713b83; box-shadow:-12px 0 50px #0009;
+    }
+    .brand {
+      background:
+        radial-gradient(ellipse at 95% 0%,#ff3bd42b,transparent 48%),
+        radial-gradient(ellipse at 0% 100%,#36ffe315,transparent 54%);
+      border-bottom-color:#59306d;
+    }
+    .eyebrow,.micro { text-shadow:0 0 12px #55ffe155; }
+    .brand h1 { text-shadow:0 0 10px #ff3bd455,0 0 28px #55ffe133; }
+    .brand h1 em { color:#55ffe1; }
+    .badge { color:#ff8ae9;border-color:#ff3bd477;background:#ff3bd415;box-shadow:0 0 18px #ff3bd415; }
+    .tile,.control,.status-banner,.health-card {
+      background:rgba(18,8,33,.84);border-color:#78458b99;
+      box-shadow:0 8px 28px #0008,inset 0 1px #ffffff10,0 0 18px #a32db00c;
+    }
+    .control:hover,.save-actions button:hover { border-color:#55ffe1;box-shadow:0 0 16px #55ffe133; }
+    .next-btn {
+      color:#10051b;background:linear-gradient(110deg,#55ffe1,#c5ff69 48%,#ff70dd);
+      box-shadow:0 0 18px #55ffe155,0 0 38px #ff3bd422;
+    }
+    .health-track { background:#1d1030;border-color:#70418b; }
+    .health-fill { background:linear-gradient(90deg,#ff3bd4,#b879ff 42%,#55ffe1 78%,#c5ff69);box-shadow:0 0 14px #55ffe177; }
+    .tabs,.subtabs { background:transparent; }
+    .tab,.subtab {
+      background:linear-gradient(145deg,#211333,#130c22);border-color:#58366e;color:#c0a8d5;
+    }
+    .tab.active,.subtab.active {
+      color:#55ffe1;border-color:#55ffe1;
+      background:linear-gradient(130deg,#153b43,#351343);
+      box-shadow:inset 0 0 20px #55ffe11a,0 0 14px #55ffe11a;
+    }
+    .upgrade {
+      background:linear-gradient(125deg,#211331,#151024 70%,#1b102a);
+      border-color:#56336d;box-shadow:inset 0 1px #ffffff08;
+    }
+    .upgrade:hover { border-color:#ff61df;box-shadow:0 0 18px #ff3bd41a; }
+    .buy-btn {
+      color:#66ffe7;background:linear-gradient(135deg,#153c43,#25203e);
+      border-color:#55ffe188;
+    }
+    .buy-btn:hover:not(:disabled) { background:linear-gradient(135deg,#1d5c60,#3b2056); }
+    .buy-btn.purple-buy { color:#e0bdff;background:#301744;border-color:#bd79ff99; }
+    .footer { background:#0c0717;border-top-color:#59306d; }
+    .statrow>div { background:#1b102b;border-color:#52336a; }
+    .workshop-summary { background:#28143b;border-color:#a64bc4;color:#f0caff; }
+    .save-actions button { background:#201331;border-color:#644078;color:#d9c5ee; }
+    .modal-box {
+      background:radial-gradient(ellipse at top,#40134a 0%,#1a102d 72%);
+      border-color:#ff3bd4;box-shadow:0 0 70px #ff3bd433,0 20px 80px #000b;
+    }
+    .toast { background:#211033;border-color:#55ffe1;box-shadow:0 0 24px #55ffe122,0 8px 30px #000a; }
+    @keyframes acid-drift { from { background-position:0 0,0 0,0 0,0 0; } to { background-position:0 0,0 0,32px 18px,-18px 32px; } }
+    @keyframes acid-swirl { to { transform:rotate(360deg) scale(1.08); } }
+    @media(prefers-reduced-motion:reduce) {
+      .stage::before,.stage::after { animation:none!important; }
+      #gameCanvas { filter:none; }
+    }
+
   </style>
 </head>
 <body>
