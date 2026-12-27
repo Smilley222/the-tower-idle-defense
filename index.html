@@ -4,16 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#080c13" id="browser-theme-color">
-  <title>THE TOWER // Wave Control V1.5 · Coin Vault</title>
+  <title>THE TOWER // ACID OVERDRIVE V1.6</title>
   <style>
     :root { --bg:#070b13;--panel:#101827;--edge:#253447;--muted:#8996ae;--text:#f1f6ff;--cyan:#00edff;--magenta:#ff3079;--gold:#ffc94f;--green:#3bfba6;--purple:#a780ff;--font:system-ui,-apple-system,'Segoe UI',Arial,sans-serif }
     * {box-sizing:border-box}
     html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text);font-family:var(--font);overflow:hidden}
     button,input{font:inherit}
-    button{cursor:pointer}
+    button{cursor:pointer;touch-action:manipulation}
     button:focus-visible{outline:2px solid white;outline-offset:2px}
     button:disabled{cursor:not-allowed;opacity:.52}
     .hidden{display:none!important}
+    .save-warning{position:fixed;z-index:60;bottom:12px;left:12px;width:min(440px,calc(100% - 24px));max-height:50dvh;overflow:auto;padding:14px;background:var(--panel);color:var(--text);border:2px solid var(--gold);border-radius:10px;box-shadow:0 8px 30px #000a;font-size:13px;line-height:1.5}
+    .save-warning p{margin:0 0 10px}.save-warning button{min-height:44px;margin:4px;padding:8px 12px;background:var(--bg);color:var(--text);border:1px solid var(--gold);border-radius:6px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .app{display:grid;grid-template-columns:minmax(0,1fr) 435px;width:100%;height:100dvh;min-height:0;overflow:hidden}
     .stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#112333 0%,#080e18 52%,#050810 100%)}
     #gameCanvas{width:100%;height:100%;display:block;touch-action:pan-y}
@@ -101,6 +104,48 @@
     .restart{width:100%;margin-top:12px;min-height:49px;background:linear-gradient(105deg,#00edff,#2785fa);border:0;border-radius:9px;color:#071522;font-size:13px;font-weight:1000;letter-spacing:.08em}
     .restart.secondary{background:#18263c;border:1px solid #a780ff8a;color:#d3bcff}.restart.secondary:hover{border-color:#d0baff}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(15px);z-index:40;background:#16283a;color:#edffff;padding:11px 18px;border:1px solid #00edff99;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;font-size:12px;font-weight:700;box-shadow:0 8px 30px #000a;text-align:center;max-width:calc(100% - 30px)}
     .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    /* V1.5 Phase 2: upgrade deals, achievements and theme gallery. */
+    .deal-banner{margin:0 12px 8px;padding:9px 11px;border:1px solid var(--gold);border-radius:9px;background:linear-gradient(120deg,#3a2a10,#241b2f);color:#ffe7a8;font-size:11px;font-weight:800;letter-spacing:.03em;line-height:1.4}
+    .deal-banner strong{color:var(--gold);letter-spacing:.1em;margin-right:5px}
+    .deal-tab{color:var(--muted);font-size:9px;letter-spacing:.08em}
+    .deal-tag{display:inline-block;margin-left:6px;padding:2px 5px;border-radius:4px;background:var(--gold);color:#1a1408;font-size:8px;font-weight:1000;letter-spacing:.06em;vertical-align:middle}
+    .upgrade.has-deal{border-color:var(--gold);box-shadow:inset 0 0 18px #ffc94f12}
+    .achievement-summary{margin:3px 12px 6px;padding:10px 12px;border:1px solid #a98a3d;background:#2b2414;border-radius:9px;font-size:11px;color:#f0dfad;line-height:1.5}
+    .achievement{display:flex;gap:10px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#1d1b17,#151824);border:1px solid #4b4433;border-radius:12px;padding:11px;margin-bottom:8px;min-height:74px}
+    .achievement.unlocked{border-color:var(--gold);background:linear-gradient(120deg,#2b2412,#1d1a27)}
+    .achievement-info{min-width:0;flex:1}
+    .achievement-name{font-size:13px;font-weight:900;line-height:1.25}
+    .achievement-desc{font-size:10px;line-height:1.35;color:var(--muted);margin-top:3px}
+    .achievement-progress{font-family:ui-monospace,monospace;font-size:10px;color:#d7c99e;margin-top:5px;letter-spacing:.02em}
+    .achievement-reward{flex:none;text-align:right;color:var(--gold);font-family:ui-monospace,monospace;font-size:11px;font-weight:900;line-height:1.35;white-space:nowrap}
+    .achievement.unlocked .achievement-reward{color:var(--green)}
+    .theme-modal-box{width:min(760px,100%);max-height:min(90dvh,820px);text-align:left;padding:20px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+    .theme-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .theme-modal-head h2{margin:3px 0 0;font-size:22px;letter-spacing:.08em;color:var(--cyan)}
+    .modal-close{min-width:44px;min-height:44px;border-radius:9px;border:1px solid var(--edge);background:var(--tab-bg);color:var(--text);font-size:24px;line-height:1;font-weight:700}
+    .modal-close:hover{border-color:var(--cyan);color:var(--cyan)}
+    .theme-search{display:block}
+    .theme-search input{width:100%;min-height:44px;padding:10px 13px;border-radius:9px;border:1px solid var(--edge);background:var(--footer-bg);color:var(--text);font-size:13px}
+    .theme-search input:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+    .theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;overflow:auto;padding:3px;min-height:0}
+    .theme-card{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;padding:10px}
+    .theme-card.is-active{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 22px var(--focus-glow)}
+    .theme-preview{grid-column:1/-1;height:92px;position:relative;border-radius:8px;overflow:hidden;background:var(--pv-bg);border:1px solid var(--card-border);box-shadow:inset 0 0 42px #0009}
+    .theme-preview:before{content:'';position:absolute;inset:0;background-image:linear-gradient(90deg,var(--pv-range) 1px,transparent 1px),linear-gradient(var(--pv-range) 1px,transparent 1px);background-size:22px 22px;opacity:.18}
+    .pv-range{position:absolute;left:50%;top:50%;width:74px;height:74px;transform:translate(-50%,-50%);border:1px dashed var(--pv-range);border-radius:50%}
+    .pv-tower{position:absolute;left:50%;top:50%;width:16px;height:16px;transform:translate(-50%,-50%) rotate(30deg);background:var(--pv-accent);box-shadow:0 0 16px var(--pv-accent);border:1px solid #fff8}
+    .pv-enemy{position:absolute;width:8px;height:8px;border-radius:2px;box-shadow:0 0 8px currentColor;background:currentColor}
+    .pv-normal{color:var(--pv-normal);left:16%;top:26%}
+    .pv-fast{color:var(--pv-fast);right:18%;top:36%}
+    .pv-tank{color:var(--pv-tank);right:27%;bottom:17%;width:11px;height:11px}
+    .theme-card-info{min-width:0}
+    .theme-card-info strong{display:block;font-size:13px;letter-spacing:.02em}
+    .theme-card-info small{display:block;color:var(--muted);font-size:10px;line-height:1.35;margin-top:3px}
+    .theme-apply{min-width:84px;min-height:44px;border-radius:8px;border:1px solid var(--button-border);background:var(--button-bg);color:var(--cyan);font-size:10px;font-weight:1000;letter-spacing:.05em}
+    .theme-apply:hover{border-color:var(--cyan)}
+    .theme-card.is-active .theme-apply{background:var(--gold);border-color:var(--gold);color:#17130a}
+    @media(max-width:760px){.theme-modal-box{padding:14px;gap:10px}.theme-search input{font-size:16px}.theme-grid{grid-template-columns:1fr 1fr}.theme-preview{height:76px}.theme-card{padding:8px;gap:7px}.theme-card-info strong{font-size:12px}.theme-card-info small{font-size:9px}.theme-apply{min-width:70px;font-size:9px}.deal-banner{font-size:10px}.achievement{padding:9px;min-height:68px}.achievement-name{font-size:12px}}
+    @media(max-width:420px){.theme-grid{grid-template-columns:1fr}}
     @media(max-width:1100px){.app{grid-template-columns:minmax(0,1fr) 385px}.tile{min-width:74px;padding:8px 10px}.value{font-size:18px}.controls{max-width:50%}}
     @media(max-width:760px){html,body{overflow:hidden}.app{grid-template-columns:1fr;grid-template-rows:minmax(245px,43dvh) minmax(0,1fr)}.sidebar{border-left:0;border-top:1px solid #2b4357}.brand{padding:11px 13px 9px}.brand h1{font-size:20px}.brand .eyebrow{font-size:8px}.brand small{font-size:9px}.resources{margin-top:9px}.resource{padding:6px 10px}.resource .value{font-size:16px}.tabs{padding:8px 10px 0}.tab{min-height:38px}.subtabs{padding:8px 10px 6px}.subtab{min-height:34px}.section-head{padding:8px 12px 5px}.upgrade-list{padding:5px 10px 7px}.upgrade{min-height:72px;padding:9px;margin-bottom:7px}.upgrade-name{font-size:12px}.upgrade-desc{font-size:10px}.footer{padding:7px 10px}.hotkeys{display:none}.statrow>div{padding:4px 2px}.statrow small{font-size:8px}.statrow strong{font-size:12px}.hud-top{top:8px;left:8px;right:8px}.mini-hud{max-width:62%}.tile{padding:5px 8px;min-width:62px;border-radius:7px}.tile .micro{font-size:8px}.tile .value{font-size:16px}.controls{max-width:49%;gap:4px}.control{min-height:34px;padding:6px 8px;font-size:9px;border-radius:7px}.stage-bottom{left:8px;right:8px;bottom:8px;gap:6px}.health-card{padding:8px 9px;width:55%}.health-top{font-size:8px}.health-top b{font-size:10px}.health-track{margin-top:6px;height:8px}.wave-state{font-size:10px;margin:4px 0}.wave-timing{font-size:9px;margin:3px 0 6px}.next-btn{font-size:10px;min-height:36px;padding:9px 10px}.status-banner strong{font-size:18px}.status-banner{min-width:180px}}
     @media(max-width:380px){.tile{min-width:56px}.control{padding:5px 6px;font-size:8px}.buy-btn{min-width:91px;padding:8px 7px}.upgrade-desc{font-size:9px}.badge{font-size:9px}.health-card{width:57%}}
@@ -189,8 +234,8 @@
     body[data-theme="vintage"] .stage::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.45;background:repeating-linear-gradient(0deg,transparent 0 3px,#00000040 3px 4px);box-shadow:inset 0 0 110px #000a}
     body[data-theme="vintage"] .badge{font-size:9px}
     .theme-note{margin-top:5px;margin-left:2px;font-size:10px;letter-spacing:.08em;color:var(--muted);font-weight:650;min-height:13px}
-    @media(max-width:760px){.theme-note{font-size:9px;margin-top:2px;min-height:11px}.theme-picker{min-width:190px;max-width:none;font-size:10px}.theme-row .theme-label{letter-spacing:.07em;font-size:9px}}
-    @media(max-width:380px){.theme-picker{min-width:175px;max-width:none;font-size:10px}}
+    @media(max-width:760px){.theme-note{font-size:9px;margin-top:2px;min-height:11px}.theme-open{min-width:0;max-width:none;font-size:10px}.theme-row .theme-label{letter-spacing:.07em;font-size:9px}}
+    @media(max-width:380px){.theme-open{font-size:10px;min-height:44px}}
     @media(max-height:610px) and (min-width:761px){.theme-note{display:none}}
     body[data-theme]{background:var(--bg)}
     body[data-theme] .stage{background:var(--stage-bg)}
@@ -243,17 +288,52 @@
     body[data-theme] .value.magenta,body[data-theme] .magenta{color:var(--magenta)}
     body[data-theme] .value.purple,body[data-theme] .purple{color:var(--purple)}
     .theme-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:9px 10px;background:#0002;border:1px solid var(--edge);border-radius:10px}
-    .theme-row .theme-label{font-size:10px;font-weight:900;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
-    .theme-picker{appearance:none;min-height:32px;min-width:160px;max-width:65%;padding:5px 28px 5px 10px;border-radius:7px;border:1px solid var(--button-border);background:var(--button-bg);color:var(--text);font-size:11px;font-weight:850;letter-spacing:.02em;cursor:pointer}
-    .theme-row .picker-wrap{position:relative;display:flex;align-items:center}
-    .theme-row .picker-wrap:after{content:'⌄';pointer-events:none;position:absolute;right:10px;color:var(--cyan)}
-    .theme-picker option{background:#141923;color:#f5f5f5}
+    .theme-row .theme-label{font-size:10px;font-weight:900;letter-spacing:.13em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+    .theme-open{appearance:none;position:relative;flex:1;min-width:0;min-height:32px;padding:5px 28px 5px 10px;border-radius:7px;border:1px solid var(--button-border);background:var(--button-bg);color:var(--text);font-size:11px;font-weight:850;letter-spacing:.02em;cursor:pointer;text-align:left}
+    .theme-open:after{content:'⌄';pointer-events:none;position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--cyan)}
+    .theme-open:hover{border-color:var(--cyan)}
     .theme-quick{margin-top:5px;font-size:9px;font-weight:650;letter-spacing:.05em;color:var(--muted)}
-    @media(max-width:760px){.theme-row{margin-top:7px;padding:5px 8px}.theme-picker{min-height:30px}.theme-quick{display:none}}
+    @media(max-width:760px){.theme-row{margin-top:7px;padding:5px 8px}.theme-open{min-height:44px;font-size:10px}.theme-quick{display:none}}
     @media(max-height:610px) and (min-width:761px){.brand{padding-top:12px;padding-bottom:9px}.theme-row{margin-top:7px;padding:5px 8px}.resources{margin-top:7px}}
+    @media(max-width:760px){
+      .control,.tab,.subtab,.next-btn,.save-actions button,.theme-open,.theme-apply,.modal-close,.buy-btn{min-height:44px}
+      .tab{font-size:9px;letter-spacing:.02em;padding-left:4px;padding-right:4px}.subtab{font-size:10px}.achievement-reward{font-size:10px}
+      .app{grid-template-rows:minmax(230px,40dvh) minmax(0,1fr)}
+      .brand{padding:8px 11px 6px}.brand small{display:none}.brand h1{font-size:18px}.brand .eyebrow{font-size:7px}
+      .theme-row{margin-top:4px;padding:4px 7px}.theme-note{display:none}
+      .resources{margin-top:6px;gap:6px}.resource{padding:4px 8px}.resource .value{font-size:14px}
+      .coin-earnings{margin-top:6px;padding:5px 8px;font-size:10px}.coin-earnings strong{font-size:12px}.coin-earnings .coin-help{font-size:9px}
+      .tabs{padding:6px 9px 0}.subtabs{padding:6px 9px 4px}.section-head{padding:6px 11px 4px}
+      .sidebar{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+      #run-view,#workshop-view,#achievements-view{flex:0 0 auto!important;min-height:auto!important}
+      .upgrade-list{flex:none;min-height:auto;overflow:visible}
+    }
+
+    /* V1.6 ACID OVERDRIVE: scoped to its own theme so the other six stay untouched. */
+    body[data-theme="acid"]{
+      --bg:#080411;--panel:#160d27;--edge:#59306d;--muted:#b9a4cc;--text:#fff2ff;
+      --cyan:#55ffe1;--magenta:#ff3bd4;--gold:#f5ff62;--green:#9dff70;--purple:#c896ff;
+      --shell-bg:radial-gradient(ellipse at 92% 0%,#8d25a53d,transparent 42%),linear-gradient(158deg,#1f1137 0%,#130b24 52%,#0b0715 100%);
+      --stage-bg:radial-gradient(ellipse at 50% 48%,#39105b 0%,#160d32 38%,#090617 76%,#05030b 100%);
+      --brand-bg:radial-gradient(ellipse at 95% 0%,#ff3bd440,transparent 52%),radial-gradient(ellipse at 0% 100%,#36ffe322,transparent 56%);
+      --glass-bg:rgba(18,8,33,.84);--glass-border:#8b4fa299;--grid-color:#ff48dc08;
+      --tab-bg:#1d112f;--tab-active:linear-gradient(130deg,#12454a,#48175a);
+      --card-bg:linear-gradient(125deg,#26143a,#160f26 72%,#1f1230);--card-border:#5f3878;
+      --button-bg:#173a47;--button-border:#55ffe188;--footer-bg:#0c0717;--focus-glow:#ff3bd455;
+    }
+    body[data-theme="acid"] .brand h1{text-shadow:2px 0 #ff3bd47a,-2px 0 #36ffe35c,0 0 30px #ff3bd455}
+    body[data-theme="acid"] .badge{color:#ff9aec;border-color:#ff3bd488;background:#ff3bd41c}
+    body[data-theme="acid"] .next-btn{color:#10051b;background:linear-gradient(110deg,#55ffe1,#c5ff69 48%,#ff70dd)}
+    body[data-theme="acid"] .health-fill{background:linear-gradient(90deg,#ff3bd4,#b879ff 42%,#55ffe1 78%,#c5ff69)}
+    body[data-theme="acid"] .restart:not(.secondary){background:linear-gradient(110deg,#55ffe1,#c5ff69);color:#10051b}
   </style>
 </head>
 <body>
+<section id="save-warning" class="save-warning hidden" role="alert" aria-label="Save recovery warning">
+  <p id="save-warning-text"></p>
+  <button id="btn-recovery-download" class="hidden">Download original save</button>
+  <button id="btn-recovery-dismiss">Dismiss warning</button>
+</section>
 <div class="app">
   <main class="stage" aria-label="Tower defense battlefield">
     <canvas id="gameCanvas" aria-label="Enemies approach the central tower, which shoots automatically"></canvas>
@@ -286,17 +366,19 @@
   </main>
   <aside class="sidebar" aria-label="Tower upgrades and workshop">
     <header class="brand">
-      <div class="brand-row"><div><div class="eyebrow" id="theme-signal">OBSIDIAN FORGE // CORE DEFENSE</div><h1>THE <em>TOWER</em></h1><small id="theme-tagline">ENDLESS DEFENSE · SINGLE TOWER</small></div><div class="badge">V1.5</div></div>
-      <div class="theme-row"><span class="theme-label">◈ Visual theme</span><div class="picker-wrap"><select class="theme-picker" id="theme-select" aria-label="Choose the visual theme"><option value="forge">◈ Obsidian Forge</option><option value="frost">❄ Arctic Signal</option><option value="neon">✦ Neon Classic</option><option value="cyber">⚡ Cyberpunk 2099</option><option value="hiphop">♫ Hip-Hop / Boom Bap</option><option value="vintage">▣ Vintage Arcade</option></select></div></div><div id="theme-note" class="theme-note">Forged in shadow · molten amber</div>
+      <div class="brand-row"><div><div class="eyebrow" id="theme-signal">ACID OVERDRIVE // PSYCHEDELIC NIGHTMARE</div><h1>THE <em>TOWER</em></h1><small id="theme-tagline">ENDLESS DEFENSE · SINGLE TOWER</small></div><div class="badge">V1.6</div></div>
+      <div class="theme-row"><span class="theme-label">◈ Visual theme</span><button class="theme-open" id="btn-theme-gallery" type="button" aria-haspopup="dialog" aria-controls="theme-modal" title="Open the theme gallery (T cycles themes)"><span id="theme-current">Obsidian Forge</span></button></div><div id="theme-note" class="theme-note">Forged in shadow · molten amber</div>
       <div class="resources">
         <div class="resource"><div class="micro">Run cash</div><div class="value green" id="hud-cash">$0</div></div>
-        <div class="resource"><div class="micro">◈ Coin vault</div><div class="value gold" id="hud-coins">0</div></div>
+        <div class="resource" title="Cash earned per kill at the current wave"><div class="micro">Cash / kill</div><div class="value green" id="hud-cash-per-kill">$1.10</div></div>
+        <div class="resource"><div class="micro">Coin vault</div><div class="value gold" id="hud-coins">0</div></div>
       </div>
-      <div class="coin-earnings" aria-live="polite">◈ Coins this run: <strong id="hud-run-coins">0</strong><span class="coin-help">Earn on wave clears + after defeat · spend in Workshop</span></div>
+      <div class="coin-earnings" aria-live="polite">◈ Coins this run: <strong id="hud-run-coins">0</strong><span class="coin-help"><span id="hud-wave-reward">Next clear: ◈ 2</span> · spend in Workshop</span></div>
     </header>
     <div class="tabs" role="tablist" aria-label="Upgrade area">
       <button class="tab active" id="tab-run" role="tab" aria-selected="true">⚔ ROUND UPGRADES</button>
       <button class="tab" id="tab-workshop" role="tab" aria-selected="false">⬡ WORKSHOP</button>
+      <button class="tab" id="tab-achievements" role="tab" aria-selected="false">◈ ACHIEVEMENTS</button>
     </div>
     <div id="run-view" style="display:flex;flex-direction:column;flex:1;min-height:0">
       <div class="subtabs" role="tablist" aria-label="Round upgrade type">
@@ -305,6 +387,7 @@
         <button id="sub-utility" class="subtab" role="tab" aria-selected="false">UTILITY</button>
       </div>
       <div class="section-head"><strong id="upgrade-title" class="cyan">ATTACK SYSTEMS</strong><span>Cash resets each run</span></div>
+      <div id="deal-banner" class="deal-banner hidden" aria-live="polite"></div>
       <div id="upgrades-list" class="upgrade-list" aria-live="off"></div>
     </div>
     <div id="workshop-view" style="display:none;flex-direction:column;flex:1;min-height:0">
@@ -313,9 +396,14 @@
       <div id="workshop-list" class="upgrade-list"></div>
       <div class="save-actions"><button id="btn-export" title="Download your permanent progress">↓ EXPORT SAVE</button><button id="btn-import" title="Import a previous saved game">↑ IMPORT SAVE</button><input id="import-file" type="file" accept="application/json,.json" class="hidden"></div>
     </div>
+    <div id="achievements-view" style="display:none;flex-direction:column;flex:1;min-height:0">
+      <div class="section-head"><strong class="gold">ACHIEVEMENTS</strong><span id="achievement-count">0 / 8</span></div>
+      <div class="achievement-summary">Milestones award bonus Coins automatically. Rewards are saved immediately and never reset.</div>
+      <div id="achievements-list" class="upgrade-list"></div>
+    </div>
     <footer class="footer">
       <div class="statrow"><div><strong id="stat-dps">10</strong><small>DMG/SHOT</small></div><div><strong id="stat-aps">1.0</strong><small>SHOTS/SEC</small></div><div><strong id="stat-range">160</strong><small>RANGE</small></div><div><strong id="stat-armor">0%</strong><small>DEFENSE</small></div></div>
-      <p class="hotkeys">KEYBOARD · 1 / 2 / 3 tabs · W workshop · G speed · A auto · Space pause · N wave · T theme</p>
+      <p class="hotkeys">KEYBOARD · 1 / 2 / 3 upgrade tabs · 4 achievements · W workshop · G speed · A auto · Space pause · N wave · T theme</p>
     </footer>
   </aside>
 </div>
@@ -325,15 +413,23 @@
     <button class="restart secondary" id="btn-visit-workshop">⬡ OPEN WORKSHOP · SPEND COINS</button><button class="restart" id="btn-restart">↻ RESTART DEFENSE RUN</button>
   </div>
 </div>
+<div class="modal hidden" id="theme-modal" role="dialog" aria-modal="true" aria-labelledby="theme-modal-heading">
+  <div class="modal-box theme-modal-box">
+    <div class="theme-modal-head"><div><div class="eyebrow">VISUAL SYSTEM</div><h2 id="theme-modal-heading">THEME GALLERY</h2></div><button class="modal-close" id="btn-theme-close" type="button" aria-label="Close theme gallery">×</button></div>
+    <label class="theme-search"><span class="sr-only">Search themes</span><input id="theme-search" type="search" placeholder="Search themes by name or style..." autocomplete="off"></label>
+    <div id="theme-grid" class="theme-grid" role="list" aria-label="Available visual themes"></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (() => {
 'use strict';
-// THE TOWER V1.4 — six switchable themes, wave control, clocks, offline.
+// THE TOWER V1.6 — seven switchable themes, wave control, clocks, offline.
 // Reuses the original save key and six Workshop upgrade names for compatibility.
 const SAVE_KEY = 'THE_TOWER_IDLE_SAVE_V1';
 const THEME_KEY = 'THE_TOWER_VISUAL_THEME_V1'; // V1.2 key retained for upgrade compatibility
 const PALETTES = Object.freeze({
+  acid:{name:'Acid Overdrive',signal:'ACID OVERDRIVE // PSYCHEDELIC NIGHTMARE',meta:'#080411',bg:'#080411',grid:'rgba(255,72,220,.05)',center:'#7c1ab33d',rangeFill:'#55ffe109',rangeStroke:'#55ffe15c',rings:'#ff3bd466',shock:'245,255,98',normal:'#ff4fd8',fast:'#f5ff62',tank:'#c08aff',enemyFill:'#2a0b33',tankFill:'#2a1552',shot:'#ffffff',accent:'#55ffe1',spark:'#9dff70',towerFill:'#1a0d30',towerBody:'#eafff9',hit:'#ff4b7d',healing:'#9dff70',tagline:'THE WALLS ARE BREATHING · HOLD THE CORE'},
   forge:{name:'Obsidian Forge',signal:'OBSIDIAN FORGE // CORE DEFENSE',meta:'#080c13',bg:'#0b1018',grid:'rgba(184,138,86,.15)',center:'#85512533',rangeFill:'#ffc27a09',rangeStroke:'#ffc27a4c',rings:'#e0a15d53',shock:'196,143,255',normal:'#fb6b77',fast:'#ffc27a',tank:'#ae94ff',enemyFill:'#2c1822',tankFill:'#2d2341',shot:'#fff0c9',accent:'#ffc27a',spark:'#ffc27a',towerFill:'#27252b',towerBody:'#fff2db',hit:'#ff687f',healing:'#76f1c8'},
   frost:{name:'Arctic Signal',signal:'ARCTIC SIGNAL // ICEBOUND DEFENSE',meta:'#061722',bg:'#061923',grid:'rgba(128,220,247,.14)',center:'#4ac9e52b',rangeFill:'#76eeff0b',rangeStroke:'#76eeff54',rings:'#76eeff50',shock:'169,184,255',normal:'#ff81ac',fast:'#a1f8df',tank:'#b2b6ff',enemyFill:'#133748',tankFill:'#25335c',shot:'#ffffff',accent:'#76eeff',spark:'#76eeff',towerFill:'#183341',towerBody:'#e2fbff',hit:'#ff719f',healing:'#8ef6cf'},
   neon:{name:'Neon Classic',signal:'NEON DEFENSE NETWORK // IDLE PROTOCOL',meta:'#070b13',bg:'#070c15',grid:'rgba(64,106,134,.15)',center:'#10405a25',rangeFill:'#00edff07',rangeStroke:'#00edff35',rings:'#28b9db44',shock:'183,115,255',normal:'#ff3079',fast:'#ffc94f',tank:'#a780ff',enemyFill:'#190f25',tankFill:'#241a43',shot:'#e1ffff',accent:'#00edff',spark:'#00edff',towerFill:'#101b2b',towerBody:'#d5feff',hit:'#ff648c',healing:'#49ffa6'}
@@ -341,31 +437,74 @@ const PALETTES = Object.freeze({
   ,hiphop:{name:'Hip-Hop / Boom Bap',signal:'STREET FREQUENCY // BOOM BAP DEFENSE',meta:'#161623',bg:'#101322',grid:'rgba(255,218,89,.095)',center:'#df4a6422',rangeFill:'#ffdc780e',rangeStroke:'#f9ca4b60',rings:'#40d7b376',shock:'255,210,91',normal:'#ff7352',fast:'#68e6cb',tank:'#ca8dff',enemyFill:'#321c32',tankFill:'#3c244a',shot:'#fcf2c2',accent:'#ffda65',spark:'#4be1bc',towerFill:'#30283c',towerBody:'#ffdb72',hit:'#ff5d75',healing:'#4be1bc',tagline:'VINYL POWER · CONCRETE BATTLES · 1994'}
   ,vintage:{name:'Vintage Arcade',signal:'RETRO DEFENSE SYSTEM // EST. 1984',meta:'#201d16',bg:'#15170e',grid:'rgba(211,199,113,.13)',center:'#caa85c13',rangeFill:'#cbab4b0e',rangeStroke:'#e5d08b54',rings:'#d8bc6c62',shock:'248,202,109',normal:'#df8f5a',fast:'#e9d58b',tank:'#a4bf87',enemyFill:'#342b24',tankFill:'#343828',shot:'#fff0ad',accent:'#e8ce88',spark:'#e8cc6c',towerFill:'#302f23',towerBody:'#e7d29e',hit:'#db795b',healing:'#a8c686',tagline:'ORIGINAL MACHINE · HIGH SCORE CHASE · 1984'}
 });
-let activeTheme='forge';
+let activeTheme='acid';
 function palette(){return PALETTES[activeTheme];}
-function loadTheme(){try{return localStorage.getItem(THEME_KEY)||'forge';}catch{return 'forge';}}
+const ACID_INTRO_KEY = 'THE_TOWER_ACID_INTRO_V16';
+// V1.5 saved 'forge' for everyone on load, so it doesn't mean the player chose it.
+// Show Acid once in that case. Any other saved theme, and every later pick, is kept.
+function loadTheme(){try{const saved=localStorage.getItem(THEME_KEY),seen=localStorage.getItem(ACID_INTRO_KEY);if(!seen)localStorage.setItem(ACID_INTRO_KEY,'1');return !saved||(!seen&&saved==='forge')?'acid':saved;}catch{return 'acid';}}
 function applyTheme(name,quiet=false){
-  activeTheme=Object.hasOwn(PALETTES,name)?name:'forge';
+  activeTheme=Object.hasOwn(PALETTES,name)?name:'acid';
   document.body.dataset.theme=activeTheme;
-  document.getElementById('theme-select').value=activeTheme;
+  document.getElementById('theme-current').textContent=palette().name;
   document.getElementById('theme-signal').textContent=palette().signal;
   document.getElementById('theme-tagline').textContent=palette().tagline||'ENDLESS DEFENSE · SINGLE TOWER';
   document.getElementById('theme-note').textContent=THEME_NOTES[activeTheme];
-  document.title='THE TOWER // '+palette().name+' V1.5';
+  document.title='THE TOWER // '+palette().name+' V1.6';
   document.getElementById('browser-theme-color').content=palette().meta;
   if(typeof enemies!=='undefined'&&Array.isArray(enemies))for(const e of enemies)e.color=palette()[e.type==='fast'?'fast':e.type==='tank'?'tank':'normal'];
   try{localStorage.setItem(THEME_KEY,activeTheme);}catch{}
+  if(document.getElementById('theme-grid')?.dataset.built)renderThemeGallery();
   if(!quiet)notify('Theme: '+palette().name);
 }
-const THEME_NOTES=Object.freeze({forge:'Forged in shadow · molten amber',frost:'Frosted steel · arctic holograms',neon:'Original electric cyan · synth grid',cyber:'Acid rain · megacity lights · glitches',hiphop:'Graffiti · vinyl decks · bass pulse',vintage:'CRT scanlines · amber arcade · 1984'});
+const THEME_NOTES=Object.freeze({acid:'Liquid neon · breathing void · it sees you',forge:'Forged in shadow · molten amber',frost:'Frosted steel · arctic holograms',neon:'Original electric cyan · synth grid',cyber:'Acid rain · megacity lights · glitches',hiphop:'Graffiti · vinyl decks · bass pulse',vintage:'CRT scanlines · amber arcade · 1984'});
 function cycleTheme(){const names=Object.keys(PALETTES);applyTheme(names[(names.indexOf(activeTheme)+1)%names.length]);}
+function renderThemeGallery(){
+  const grid=el('theme-grid');if(!grid)return;
+  const query=el('theme-search').value.trim().toLowerCase();
+  if(!grid.dataset.built){
+    const frag=document.createDocumentFragment();
+    for(const [key,p] of Object.entries(PALETTES)){
+      const card=document.createElement('article');card.className='theme-card';card.dataset.theme=key;card.setAttribute('role','listitem');
+      const preview=document.createElement('div');preview.className='theme-preview';
+      preview.style.setProperty('--pv-bg',p.bg);preview.style.setProperty('--pv-accent',p.accent);preview.style.setProperty('--pv-normal',p.normal);preview.style.setProperty('--pv-fast',p.fast);preview.style.setProperty('--pv-tank',p.tank);preview.style.setProperty('--pv-range',p.rangeStroke);
+      preview.innerHTML='<span class="pv-range"></span><span class="pv-tower"></span><span class="pv-enemy pv-normal"></span><span class="pv-enemy pv-fast"></span><span class="pv-enemy pv-tank"></span>';
+      const info=document.createElement('div');info.className='theme-card-info';
+      const title=document.createElement('strong');title.textContent=p.name;
+      const note=document.createElement('small');note.textContent=THEME_NOTES[key];
+      info.append(title,note);
+      const apply=document.createElement('button');apply.type='button';apply.className='theme-apply';apply.textContent='APPLY';apply.onclick=()=>{applyTheme(key);closeThemeGallery();};
+      card.append(preview,info,apply);
+      card.dataset.search=(p.name+' '+THEME_NOTES[key]+' '+p.signal).toLowerCase();
+      frag.append(card);
+    }
+    grid.append(frag);grid.dataset.built='1';
+  }
+  for(const card of grid.children){
+    card.classList.toggle('hidden',!!query&&!card.dataset.search.includes(query));
+    const active=card.dataset.theme===activeTheme;card.classList.toggle('is-active',active);
+    const btn=card.querySelector('.theme-apply');
+    if(btn){btn.textContent=active?'ACTIVE':'APPLY';btn.setAttribute('aria-label',(active?'Current theme: ':'Apply theme: ')+PALETTES[card.dataset.theme].name);}
+  }
+}
+function openThemeGallery(){
+  themeWasPaused=paused;paused=true;$('txt-pause','▶ RESUME');updateHUD(true);
+  el('theme-modal').classList.remove('hidden');
+  el('theme-search').value='';renderThemeGallery();
+  setTimeout(()=>el('theme-search').focus(),0);
+}
+function closeThemeGallery(){
+  el('theme-modal').classList.add('hidden');
+  paused=themeWasPaused;$('txt-pause',paused?'▶ RESUME':'Ⅱ PAUSE');updateHUD(true);
+  el('btn-theme-gallery').focus();
+}
 const WORKSHOP = Object.freeze({
   baseDamage:   { name:'Base Damage',        desc:'More projectile damage every run',       cost:10,mult:1.5,inc:2 },
   baseHp:       { name:'Base Health',        desc:'More tower integrity every run',        cost:10,mult:1.5,inc:15 },
-  baseRegen:    { name:'Base Health Regen',  desc:'Restore more HP per second',            cost:25,mult:1.8,inc:.5 },
-  baseCashMult: { name:'Base Cash Bonus',    desc:'More cash per enemy destroyed',         cost:50,mult:2,inc:.1 },
-  baseCoinMult: { name:'Base Coin Bonus',    desc:'More coins awarded after defeat',      cost:75,mult:2.2,inc:.1 },
-  startingCash: { name:'Starting Cash',      desc:'Start each run with extra cash',        cost:30,mult:1.6,inc:25 }
+  baseRegen:    { name:'Base Health Regen',  desc:'Restore more HP per second',            cost:20,mult:1.8,inc:.5 },
+  baseCashMult: { name:'Base Cash Bonus',    desc:'Add 10% cash per kill next run',        cost:45,mult:2,inc:.1 },
+  baseCoinMult: { name:'Base Coin Bonus',    desc:'More coins awarded after defeat',      cost:60,mult:2.2,inc:.1 },
+  startingCash: { name:'Starting Cash',      desc:'Start each run with extra cash',        cost:25,mult:1.6,inc:25 }
 });
 const UPGRADE = Object.freeze({
   damage:      { name:'Attack Damage',      desc:'More damage per projectile',          cost:10,mult:1.2,inc:2.5,max:999,tab:'attack' },
@@ -377,8 +516,8 @@ const UPGRADE = Object.freeze({
   hpRegen:     { name:'Health Regen',       desc:'Restore tower HP each second',        cost:15,mult:1.22,inc:.6,max:200,tab:'defense' },
   defensePct:  { name:'Defense %',          desc:'Reduce incoming damage (max 50%)',    cost:30,mult:1.35,inc:.01,max:50,tab:'defense' },
   thorns:      { name:'Thorns',             desc:'Reflect hits as a nearby shockwave',   cost:25,mult:1.25,inc:.1,max:100,tab:'defense' },
-  cashPerKill: { name:'Cash / Kill',        desc:'Raise base cash per kill',            cost:10,mult:1.18,inc:1,max:999,tab:'utility' },
-  cashBonus:   { name:'Cash Bonus',         desc:'Add 5% to your cash multiplier',      cost:20,mult:1.25,inc:.05,max:100,tab:'utility' },
+  cashPerKill: { name:'Cash / Kill',        desc:'Each level adds $1 base cash per kill', cost:10,mult:1.18,inc:1,max:999,tab:'utility' },
+  cashBonus:   { name:'Cash Bonus',         desc:'Each level adds 5% cash per kill',    cost:20,mult:1.25,inc:.05,max:100,tab:'utility' },
   coinBonus:   { name:'Coin Bonus',         desc:'Add 5% to end-of-run coin rewards',   cost:50,mult:1.4,inc:.05,max:100,tab:'utility' }
 });
 const el = id => document.getElementById(id);
@@ -386,24 +525,73 @@ const $ = (id,v) => {el(id).textContent = String(v);};
 const fmt = n => { if (!Number.isFinite(n)) return 'MAX'; if (Math.abs(n)<1000) return Math.floor(n).toLocaleString('en-US'); let a=Math.abs(n),units=['K','M','B','T','Q']; let i=-1; while(a>=1000 && i<units.length-1){a/=1000;i++;}return (n<0?'-':'')+(a>=100?a.toFixed(0):a>=10?a.toFixed(1):a.toFixed(2)).replace(/\.0+$/,'')+units[i];};
 const cap = (n,a,b) => Math.max(a,Math.min(b,n));
 const money = n => '$'+fmt(n);
-let save={coins:0,bestWave:1};
+const cashText = n => {const v=Math.round(n*100)/100;return '$'+(Math.abs(v)<1000?v.toFixed(2):fmt(v));};
+const waveCashMult = () => 1 + wave*.1;
+const cashPerKillNow = () => tower.cashPerKill*tower.cashBonus*waveCashMult();
+let save={coins:0,bestWave:1,totalKills:0,totalWaves:0,achievements:{}};
 for(const k of Object.keys(WORKSHOP)) save[k]={lvl:0};
+const ACHIEVEMENTS=Object.freeze({
+  firstBlood:{name:'First Blood',desc:'Destroy your first enemy',reward:5,check:()=>save.totalKills>=1,progress:()=>Math.min(save.totalKills,1)+' / 1'},
+  wave5:{name:'Holding the Line',desc:'Reach wave 5',reward:15,check:()=>save.bestWave>=5,progress:()=>Math.min(save.bestWave,5)+' / 5'},
+  wave10:{name:'Iron Defense',desc:'Reach wave 10',reward:30,check:()=>save.bestWave>=10,progress:()=>Math.min(save.bestWave,10)+' / 10'},
+  wave20:{name:'Unbroken',desc:'Reach wave 20',reward:75,check:()=>save.bestWave>=20,progress:()=>Math.min(save.bestWave,20)+' / 20'},
+  kills100:{name:'Exterminator',desc:'Destroy 100 enemies in one run',reward:20,check:()=>kills>=100,progress:()=>Math.min(kills,100)+' / 100 this run'},
+  clear10:{name:'Wave Breaker',desc:'Clear 10 waves in one run',reward:25,check:()=>wavesCleared>=10,progress:()=>Math.min(wavesCleared,10)+' / 10 this run'},
+  workshop5:{name:'Engineer',desc:'Buy 5 permanent Workshop levels',reward:40,check:()=>sumWorkshopLevels()>=5,progress:()=>Math.min(sumWorkshopLevels(),5)+' / 5 levels'},
+  vault100:{name:'Coin Collector',desc:'Hold 100 Coins at once',reward:10,check:()=>save.coins>=100,progress:()=>fmt(Math.min(save.coins,100))+' / 100 coins'}
+});
 function validateImport(data) {
   if(!data || typeof data!=='object'||Array.isArray(data)) throw new Error('Not a Tower Workshop save');
-  let clean={coins:0,bestWave:1};
+  let clean={coins:0,bestWave:1,totalKills:0,totalWaves:0,achievements:{}};
   clean.coins = Number.isFinite(data.coins)?cap(Math.floor(data.coins),0,1e15):0;
   clean.bestWave = Number.isFinite(data.bestWave)?cap(Math.floor(data.bestWave),1,1e7):1;
+  clean.totalKills = Number.isFinite(data.totalKills)?cap(Math.floor(data.totalKills),0,1e12):0;
+  clean.totalWaves = Number.isFinite(data.totalWaves)?cap(Math.floor(data.totalWaves),0,1e12):0;
   for(const k of Object.keys(WORKSHOP)){
     const value=data[k]?.lvl;
     clean[k]={lvl:Number.isFinite(value)?cap(Math.floor(value),0,10000):0};
   }
+  if(data.achievements&&typeof data.achievements==='object'&&!Array.isArray(data.achievements)){
+    for(const id of Object.keys(ACHIEVEMENTS)) clean.achievements[id]=data.achievements[id]===true;
+  }
   return clean;
 }
-function loadSave(){try{const raw=localStorage.getItem(SAVE_KEY);if(raw)save=validateImport(JSON.parse(raw));}catch(err){console.warn('Save load failed',err);}}
-function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(err){console.warn('Save write failed',err);notify('Browser storage unavailable. Export your save to keep progress.');}}
+let saveWritesBlocked=false,recoveryRaw=null;
+function showSaveWarning(message){el('save-warning-text').textContent=message;el('save-warning').classList.remove('hidden');el('btn-recovery-download').classList.toggle('hidden',recoveryRaw===null);}
+function loadSave(){
+  let raw;
+  try{raw=localStorage.getItem(SAVE_KEY);}catch(err){
+    saveWritesBlocked=true;
+    showSaveWarning('Browser storage could not be read. Saving is disabled to protect any existing progress. You can play temporarily and Export Save from the Workshop. Reload when storage is available.');
+    return;
+  }
+  if(raw===null)return;
+  try{
+    const data=JSON.parse(raw);
+    if(!data||typeof data!=='object'||Array.isArray(data)||(!('coins' in data)&&!('baseDamage' in data)))throw new Error('Not a Tower save');
+    save=validateImport(data);
+  }catch(err){
+    recoveryRaw=raw;
+    // Never reuse a backup key or replace the original unless the exact backup is verified.
+    saveWritesBlocked=true;
+    try{
+      const base=SAVE_KEY+'_RECOVERY_'+Date.now();let key=base,index=0;
+      while(localStorage.getItem(key)!==null)key=base+'_'+(++index);
+      localStorage.setItem(key,raw);
+      if(localStorage.getItem(key)!==raw)throw new Error('Backup verification failed');
+      saveWritesBlocked=false;
+      showSaveWarning('Your saved progress could not be read. The original has been backed up in this browser. Temporary fresh progress will now save normally. Download the original for recovery, or import a known-good save from the Workshop.');
+    }catch(backupError){
+      showSaveWarning('Your saved progress could not be read, and a backup could not be stored. The original is untouched; saving is disabled. Download the original for recovery and Export Save from the Workshop to keep temporary progress. Reload to retry.');
+    }
+  }
+}
+function persist(){if(saveWritesBlocked){notify('Saving disabled to protect your original save. Export temporary progress from the Workshop.');return false;}try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));return true;}catch(err){console.warn('Save write failed',err);notify('Browser storage unavailable. Export your save to keep progress.');return false;}}
 function workshopCost(key){const d=WORKSHOP[key];return Math.floor(d.cost*Math.pow(d.mult,save[key].lvl));}
-function upgradeCost(key){const d=UPGRADE[key];return Math.floor(d.cost*Math.pow(d.mult,levels[key]));}
-let levels={},runWorkshopLevels={},roundCash=0,totalCash=0,runCoins=0,wave=1,kills=0,gameSpeed=1,autoWave=false,paused=false,gameOver=false;
+function sumWorkshopLevels(){let total=0;for(const k of Object.keys(WORKSHOP))total+=save[k]?.lvl||0;return total;}
+function baseUpgradeCost(key){const d=UPGRADE[key];return Math.floor(d.cost*Math.pow(d.mult,levels[key]));}
+function upgradeCost(key){let cost=baseUpgradeCost(key);if(deal&&deal.key===key)cost=Math.max(1,Math.floor(cost*(1-deal.discount)));return cost;}
+let levels={},runWorkshopLevels={},roundCash=0,totalCash=0,runCoins=0,wave=1,kills=0,gameSpeed=1,autoWave=false,paused=false,gameOver=false,wavesCleared=0,deal=null,themeWasPaused=false;
 let tower={},enemies=[],projectiles=[],particles=[],numbers=[],shots=[],shockwaves=[];
 let waveState='SPAWNING',enemiesToSpawn=0,spawnTimer=0,spawnInterval=1,waveCooldown=0;
 let currentTab='run',currentSub='attack',worldW=800,worldH=600,clock=0,runSeconds=0,waveSeconds=0,lastFrame=0,accumulator=0,hudTimer=0,buttonTimer=0,toastTimer=0,bannerTimer=0;
@@ -415,10 +603,14 @@ function resize(){const r=canvas.getBoundingClientRect();const w=Math.max(1,r.wi
 window.addEventListener('resize',resize);
 function notify(message){const node=el('toast');node.textContent=message;node.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.remove('show'),2400);}
 function banner(title,subtitle=''){el('banner-title').textContent=title;el('banner-subtitle').textContent=subtitle;el('wave-banner').classList.add('show');clearTimeout(bannerTimer);bannerTimer=setTimeout(()=>el('wave-banner').classList.remove('show'),1600);}
-function startWave(n){wave=n;waveState='SPAWNING';waveSeconds=0;enemiesToSpawn=8+Math.floor(n*3.5);spawnInterval=Math.max(15,60-Math.floor(n*1.2))/60;spawnTimer=0;waveCooldown=0;banner('WAVE '+n,'DEFENSE ONLINE');updateHUD(true);}
-function reset(){levels=Object.fromEntries(Object.keys(UPGRADE).map(k=>[k,0]));runWorkshopLevels=Object.fromEntries(Object.keys(WORKSHOP).map(k=>[k,save[k].lvl]));roundCash=runWorkshopLevels.startingCash*WORKSHOP.startingCash.inc;totalCash=roundCash;runCoins=0;wave=1;kills=0;clock=0;runSeconds=0;waveSeconds=0;accumulator=0;paused=false;gameOver=false;
+function startWave(n){
+  wave=n;waveState='SPAWNING';waveSeconds=0;enemiesToSpawn=8+Math.floor(n*3.5);spawnInterval=Math.max(15,60-Math.floor(n*1.2))/60;spawnTimer=0;waveCooldown=0;
+  if(wave>save.bestWave){save.bestWave=wave;persist();}
+  banner('WAVE '+n,'DEFENSE ONLINE');checkAchievements();updateHUD(true);
+}
+function reset(){levels=Object.fromEntries(Object.keys(UPGRADE).map(k=>[k,0]));runWorkshopLevels=Object.fromEntries(Object.keys(WORKSHOP).map(k=>[k,save[k].lvl]));roundCash=runWorkshopLevels.startingCash*WORKSHOP.startingCash.inc;totalCash=roundCash;runCoins=0;wave=1;kills=0;clock=0;runSeconds=0;waveSeconds=0;accumulator=0;paused=false;gameOver=false;wavesCleared=0;deal=null;
   tower={x:worldW/2,y:worldH/2,radius:24,hp:100,maxHp:100,damage:10,attackSpeed:1,range:160,multishot:1,rapidFire:.0,regen:0,armor:0,thorns:0,cashPerKill:1,cashBonus:1,coinBonus:1,cooldown:0,hitFlash:0,angle:-Math.PI/2,firePulse:0};
-  enemies=[];projectiles=[];particles=[];numbers=[];shots=[];shockwaves=[];recalculate();tower.hp=tower.maxHp;el('gameover-modal').classList.add('hidden');el('btn-new-run').classList.add('hidden');el('txt-pause').textContent='Ⅱ PAUSE';startWave(1);renderUpgrades();renderWorkshop();updateHUD(true);}
+  enemies=[];projectiles=[];particles=[];numbers=[];shots=[];shockwaves=[];recalculate();tower.hp=tower.maxHp;el('gameover-modal').classList.add('hidden');el('btn-new-run').classList.add('hidden');el('txt-pause').textContent='Ⅱ PAUSE';startWave(1);renderUpgrades();renderWorkshop();renderDealBanner();renderAchievements();updateHUD(true);}
 function recalculate(){const previous=tower.maxHp;
   tower.damage=10+runWorkshopLevels.baseDamage*WORKSHOP.baseDamage.inc+levels.damage*UPGRADE.damage.inc;
   tower.attackSpeed=1+levels.attackSpeed*UPGRADE.attackSpeed.inc;
@@ -440,17 +632,17 @@ function makeEnemy(){const side=Math.floor(Math.random()*4),pad=42;let x,y;if(si
  let type='normal',mHp=1,mSpeed=1,radius=10,color=palette().normal;const roll=Math.random();if(roll>.75){type='fast';mHp=.6;mSpeed=1.6;radius=8;color=palette().fast;}else if(roll<.2){type='tank';mHp=2.8;mSpeed=.65;radius=15;color=palette().tank;}
  const hp=15*Math.pow(1.15,wave-1)*mHp,speed=Math.min((1.1+wave*.02)*mSpeed,3.5)*60,damage=8*Math.pow(1.1,wave-1);
  enemies.push({x,y,hp,maxHp:hp,speed,damage,radius,color,type,alive:true,phase:Math.random()*6.28});}
-function damageEnemy(enemy,damage){if(!enemy.alive)return;enemy.hp-=damage;addNumber(enemy.x+(Math.random()-.5)*10,enemy.y-14,fmt(Math.max(1,damage)), palette().shot);if(enemy.hp>0){addParticles(enemy.x,enemy.y,palette().spark,2,.32);return;}enemy.alive=false;kills++;const reward=tower.cashPerKill*tower.cashBonus*(1+wave*.1);roundCash+=reward;totalCash+=reward;addParticles(enemy.x,enemy.y,enemy.color,14,1.2);}
+function damageEnemy(enemy,damage){if(!enemy.alive)return;enemy.hp-=damage;addNumber(enemy.x+(Math.random()-.5)*10,enemy.y-14,fmt(Math.max(1,damage)), palette().shot);if(enemy.hp>0){addParticles(enemy.x,enemy.y,palette().spark,2,.32);return;}enemy.alive=false;kills++;save.totalKills=(save.totalKills||0)+1;const reward=cashPerKillNow();roundCash+=reward;totalCash+=reward;addParticles(enemy.x,enemy.y,enemy.color,14,1.2);checkAchievements();}
 function fire(target){if(!target?.alive)return;const angle=Math.atan2(target.y-tower.y,target.x-tower.x);tower.angle=angle;tower.firePulse=.22;projectiles.push({x:tower.x+Math.cos(angle)*20,y:tower.y+Math.sin(angle)*20,target,targetX:target.x,targetY:target.y,speed:600,damage:tower.damage,life:2.5});addParticles(tower.x+Math.cos(angle)*24,tower.y+Math.sin(angle)*24,palette().spark,2,.35);}
 function targetsInRange(){return enemies.filter(e=>e.alive&&Math.hypot(e.x-tower.x,e.y-tower.y)<=tower.range).sort((a,b)=>((a.x-tower.x)**2+(a.y-tower.y)**2)-((b.x-tower.x)**2+(b.y-tower.y)**2));}
 function takeHit(enemy){const dmg=enemy.damage*(1-tower.armor);tower.hp=Math.max(0,tower.hp-dmg);tower.hitFlash=.22;addNumber(tower.x+(Math.random()-.5)*38,tower.y-35,'-'+fmt(dmg),palette().hit);addParticles(enemy.x,enemy.y,palette().hit,13,1.3);enemy.alive=false;
   // Contact enemies self-destruct, so thorns damages OTHER nearby attackers as a pulse.
   if(tower.thorns>0){const power=dmg*tower.thorns;shockwaves.push({x:tower.x,y:tower.y,radius:26,life:.3});const victims=enemies.filter(e=>e.alive&&Math.hypot(e.x-tower.x,e.y-tower.y)<108);victims.forEach(e=>damageEnemy(e,power));}
   if(tower.hp<=0)defeat();}
-function defeat(){if(gameOver)return;gameOver=true;paused=false;const earned=Math.max(0,Math.floor((wave*5+kills*.5)*tower.coinBonus));runCoins+=earned;save.coins=cap(save.coins+earned,0,1e15);save.bestWave=Math.max(save.bestWave,wave);persist();el('btn-new-run').classList.remove('hidden');
+function defeat(){if(gameOver)return;gameOver=true;paused=false;deal=null;renderDealBanner();const earned=Math.max(0,Math.floor((wave*5+kills*.5)*tower.coinBonus));runCoins+=earned;save.coins=cap(save.coins+earned,0,1e15);save.bestWave=Math.max(save.bestWave,wave);persist();checkAchievements();el('btn-new-run').classList.remove('hidden');
  $('result-wave',wave);$('result-kills',fmt(kills));$('result-cash',money(totalCash));$('result-coins','+'+fmt(runCoins));$('result-best',save.bestWave);$('result-time',duration(runSeconds));el('gameover-modal').classList.remove('hidden');renderWorkshop();updateHUD(true);}
 function rewardWaveCoins(){
- const bonus=Math.max(1,Math.floor((2+wave*.8)*tower.coinBonus));
+ const bonus=Math.max(2,Math.floor((3+wave*1.1)*tower.coinBonus));
  runCoins+=bonus;save.coins=cap(save.coins+bonus,0,1e15);persist();
  addNumber(tower.x,tower.y-65,'◈ +'+fmt(bonus)+' COINS',palette().accent);
  addParticles(tower.x,tower.y-25,palette().accent,20,.8);
@@ -462,6 +654,9 @@ function simulate(dt){clock+=dt;tower.hitFlash=Math.max(0,tower.hitFlash-dt);tow
  if(waveState==='SPAWNING'){spawnTimer+=dt;while(spawnTimer>=spawnInterval&&enemiesToSpawn>0){spawnTimer-=spawnInterval;makeEnemy();enemiesToSpawn--;}if(enemiesToSpawn===0)waveState='WAITING';}
  if(waveState==='WAITING'&&enemies.every(e=>!e.alive)){
    const bonus=rewardWaveCoins();
+   wavesCleared++;save.totalWaves=(save.totalWaves||0)+1;
+   if(deal){deal.wavesLeft--;if(deal.wavesLeft<=0){deal=null;notify('Upgrade deal expired');}}
+   renderDealBanner();renderUpgrades();persist();checkAchievements();rollDeal();
    if(autoWave){waveState='COOLDOWN';waveCooldown=AUTO_WAVE_WAIT;banner('WAVE CLEAR','◈ +'+fmt(bonus)+' COINS · AUTO NEXT IN '+AUTO_WAVE_WAIT+'s');}
    else{waveState='READY';banner('WAVE CLEAR','◈ +'+fmt(bonus)+' COINS · PRESS NEXT WAVE');}
  }
@@ -476,8 +671,38 @@ function simulate(dt){clock+=dt;tower.hitFlash=Math.max(0,tower.hitFlash-dt);tow
  for(let i=shockwaves.length-1;i>=0;i--){const p=shockwaves[i];p.life-=dt;p.radius+=260*dt;if(p.life<=0)shockwaves.splice(i,1);}
 }
 function poly(x,y,r,n,rot=0){ctx.beginPath();for(let i=0;i<n;i++){const a=rot+i*Math.PI*2/n;if(i===0)ctx.moveTo(x+Math.cos(a)*r,y+Math.sin(a)*r);else ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);}ctx.closePath();}
+const calmMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+function eye(r,lid,color,look){ // almond eye that keeps watching the tower
+  ctx.beginPath();ctx.moveTo(-r,0);ctx.quadraticCurveTo(0,-r*lid,r,0);ctx.quadraticCurveTo(0,r*lid,-r,0);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.shadowBlur=0;ctx.fillStyle=color;ctx.beginPath();ctx.arc(Math.cos(look)*r*.22,Math.sin(look)*r*.16,r*.42,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#080411';ctx.beginPath();ctx.ellipse(Math.cos(look)*r*.28,Math.sin(look)*r*.2,r*.12,r*.32,0,0,Math.PI*2);ctx.fill();
+}
+function drawAcidVoid(w,h){
+  // A slow liquid tunnel around the tower. It warps harder as integrity drops. Drifts only, never flashes.
+  const t=calmMotion.matches?0:clock,dread=1-cap(tower.hp/tower.maxHp,0,1),reach=Math.hypot(w,h)*.56,n=11;
+  ctx.save();ctx.translate(tower.x,tower.y);
+  for(let i=n-1;i>=0;i--){
+    const depth=((i+t*.16)%n)/n,r=46+depth*depth*reach,warp=(.045+dread*.085)*r,fade=Math.min(1,depth*5)*Math.min(1,(1-depth)*4);
+    const hue=(286+Math.sin(t*.11+depth*5)*46+(i%2?-104:0)+dread*24)%360;
+    ctx.beginPath();
+    for(let k=0;k<=60;k++){
+      const a=k/60*Math.PI*2,q=r+Math.sin(a*3+t*.42+depth*7)*warp+Math.sin(a*5-t*.29+depth*11)*warp*.6;
+      if(k)ctx.lineTo(Math.cos(a)*q,Math.sin(a)*q);else ctx.moveTo(q,0);
+    }
+    ctx.closePath();ctx.lineWidth=3+depth*20;ctx.strokeStyle=`hsla(${hue},92%,58%,${(.085+dread*.05)*fade})`;ctx.stroke();
+    ctx.lineWidth=1.2;ctx.strokeStyle=`hsla(${hue},100%,72%,${.3*fade})`;ctx.stroke();
+  }
+  ctx.restore();
+  // Things in the dark that open their eyes as the tower breaks.
+  for(let i=0;i<7;i++){
+    const x=w*((i*.381+.09)%1),y=h*((i*.618+.17)%1),dx=tower.x-x,dy=tower.y-y;if(Math.hypot(dx,dy)<105)continue;
+    const open=cap(Math.sin(t*.35+i*2.1)*.5+dread*1.1,0,1);if(open<.04)continue;
+    ctx.save();ctx.translate(x,y);ctx.globalAlpha=.16+dread*.2;ctx.fillStyle='#1c0730';ctx.strokeStyle='#c08aff';ctx.lineWidth=1.5;eye(17+i%3*6,open*1.1,'#7a35b8',Math.atan2(dy,dx));ctx.restore();
+  }
+}
 function drawBackdrop(){
   const w=worldW,h=worldH,t=clock;
+  if(activeTheme==='acid'){drawAcidVoid(w,h);return;}
   if(activeTheme==='cyber'){
     // Distant city, holographic aerial rails, and acid rain over the defense zone.
     ctx.save();const horizon=h*.79;
@@ -542,7 +767,12 @@ function draw(){ctx.fillStyle=palette().bg;ctx.fillRect(0,0,worldW,worldH);
   ctx.save();ctx.beginPath();ctx.arc(tower.x,tower.y,tower.range,0,Math.PI*2);ctx.fillStyle=palette().rangeFill;ctx.fill();ctx.strokeStyle=palette().rangeStroke;ctx.lineWidth=1.2;ctx.setLineDash([7,7]);ctx.stroke();ctx.setLineDash([]);ctx.restore();
   ctx.save();ctx.translate(tower.x,tower.y);ctx.strokeStyle=palette().rings;ctx.lineWidth=2;for(let k=0;k<3;k++){ctx.beginPath();ctx.arc(0,0,35+k*13,(clock*.22+k)*Math.PI,((clock*.22+k)*Math.PI)+Math.PI*.65);ctx.stroke();}ctx.restore();
   for(const s of shockwaves){ctx.beginPath();ctx.arc(s.x,s.y,s.radius,0,Math.PI*2);ctx.strokeStyle=`rgba(${palette().shock},${s.life/.3*.7})`;ctx.lineWidth=3;ctx.stroke();}
-  for(const e of enemies){ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.phase*(e.type==='fast'?1.2:.12));ctx.shadowColor=e.color;ctx.shadowBlur=e.type==='tank'?15:10;ctx.fillStyle=e.type==='tank'?palette().tankFill:palette().enemyFill;ctx.strokeStyle=e.color;ctx.lineWidth=e.type==='tank'?3:2;if(activeTheme==='hiphop'){
+  for(const e of enemies){ctx.save();ctx.translate(e.x,e.y);ctx.rotate(activeTheme==='acid'?0:e.phase*(e.type==='fast'?1.2:.12));ctx.shadowColor=e.color;ctx.shadowBlur=e.type==='tank'?15:10;ctx.fillStyle=e.type==='tank'?palette().tankFill:palette().enemyFill;ctx.strokeStyle=e.color;ctx.lineWidth=e.type==='tank'?3:2;if(activeTheme==='acid'){
+    // Same three colors and sizes as ever, new silhouettes: spiked eye, dart eye, crawling many-legged eye.
+    const r=e.radius,look=Math.atan2(tower.y-e.y,tower.x-e.x),legs=e.type==='tank'?8:e.type==='fast'?2:6;
+    ctx.beginPath();for(let k=0;k<legs;k++){const a=(e.type==='fast'?look+Math.PI+(k-.5)*.7:k*Math.PI*2/legs)+Math.sin(e.phase*1.4+k)*.2,q=r*(e.type==='fast'?2:1.5);ctx.moveTo(Math.cos(a)*r*.7,Math.sin(a)*r*.7);ctx.quadraticCurveTo(Math.cos(a+.35)*r*1.2,Math.sin(a+.35)*r*1.2,Math.cos(a)*q,Math.sin(a)*q);}ctx.stroke();
+    if(e.type==='tank'){ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();ctx.stroke();eye(r*.78,1.25,e.color,look);}else eye(r*(e.type==='fast'?1.15:1.1),e.type==='fast'?1.1:1.55,e.color,look);
+  }else if(activeTheme==='hiphop'){
     const r=e.radius;ctx.beginPath();ctx.roundRect(-r,-r*.62,r*2,r*1.24,2);ctx.fill();ctx.stroke();
     ctx.shadowBlur=0;ctx.fillStyle=e.color;ctx.beginPath();ctx.arc(-r*.37,0,r*.25,0,Math.PI*2);ctx.arc(r*.37,0,r*.25,0,Math.PI*2);ctx.fill();
     ctx.fillStyle=palette().enemyFill;ctx.fillRect(-r*.08,-r*.36,r*.16,r*.72);
@@ -560,7 +790,11 @@ function draw(){ctx.fillStyle=palette().bg;ctx.fillRect(0,0,worldW,worldH);
   ctx.save();ctx.rotate(clock*.22);poly(0,0,27,6,Math.PI/6);ctx.fillStyle=palette().towerFill;ctx.strokeStyle=tower.hitFlash>0?'#fff':palette().accent;ctx.lineWidth=3;ctx.fill();ctx.stroke();ctx.restore();
   ctx.save();ctx.rotate(tower.angle);ctx.fillStyle=tower.hitFlash>0?palette().hit:palette().towerBody;ctx.strokeStyle=palette().spark;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(2,-6,27+tower.firePulse*20,12,4);ctx.fill();ctx.stroke();ctx.restore();
   ctx.save();ctx.rotate(-clock*.33);poly(0,0,12,4,Math.PI/4);ctx.shadowColor=palette().spark;ctx.shadowBlur=24;ctx.fillStyle=tower.hitFlash>0?'#fff':palette().accent;ctx.fill();ctx.restore();
-  if(activeTheme==='hiphop'){
+  if(activeTheme==='acid'){
+    ctx.save();ctx.rotate(-clock*.18);ctx.strokeStyle='#ff4fd8b0';ctx.lineWidth=2;
+    for(let k=0;k<6;k++){ctx.save();ctx.rotate(k*Math.PI/3);ctx.beginPath();ctx.moveTo(33,0);ctx.quadraticCurveTo(41,-8,48+Math.sin(clock*1.3+k)*4,Math.sin(clock*.9+k*2)*6);ctx.stroke();ctx.restore();}
+    ctx.restore();
+  }else if(activeTheme==='hiphop'){
     ctx.save();ctx.rotate(clock*.63);ctx.strokeStyle='#f5b65da0';ctx.lineWidth=2;
     for(let rr=37;rr<=47;rr+=5){ctx.beginPath();ctx.arc(0,0,rr,0,Math.PI*2);ctx.stroke();}
     for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.beginPath();ctx.moveTo(Math.cos(a)*39,Math.sin(a)*39);ctx.lineTo(Math.cos(a)*46,Math.sin(a)*46);ctx.stroke();}
@@ -576,19 +810,151 @@ function draw(){ctx.fillStyle=palette().bg;ctx.fillRect(0,0,worldW,worldH);
   ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 12px ui-monospace,monospace';for(const d of numbers){ctx.globalAlpha=cap(d.life/d.maxLife,0,1);ctx.fillStyle=d.color;ctx.fillText(d.text,d.x,d.y);}ctx.restore();
 }
 function updateHUD(force=false){hudTimer=force?0:hudTimer+1;if(!force&&hudTimer<6)return;hudTimer=0;
- $('hud-wave',wave);$('hud-enemies',enemies.length+enemiesToSpawn);$('hud-best',save.bestWave);$('hud-run-time',duration(runSeconds));$('hud-wave-time',duration(waveSeconds));$('wave-mode',autoWave?'AUTO':'MANUAL');$('hud-cash',money(roundCash));$('hud-coins',fmt(save.coins));$('hud-run-coins',fmt(runCoins));$('hud-hp-text',`${fmt(Math.ceil(tower.hp))} / ${fmt(Math.ceil(tower.maxHp))}`);el('hud-hp-bar').style.width=(tower.maxHp?cap(tower.hp/tower.maxHp*100,0,100):0)+'%';
+ $('hud-wave',wave);$('hud-enemies',enemies.length+enemiesToSpawn);$('hud-best',save.bestWave);$('hud-run-time',duration(runSeconds));$('hud-wave-time',duration(waveSeconds));$('wave-mode',autoWave?'AUTO':'MANUAL');$('hud-cash',money(roundCash));$('hud-cash-per-kill',cashText(cashPerKillNow()));$('hud-coins',fmt(save.coins));$('hud-run-coins',fmt(runCoins));$('hud-wave-reward','Next clear: ◈ '+fmt(Math.max(2,Math.floor((3+((waveState==='READY'||waveState==='COOLDOWN')?wave+1:wave)*1.1)*tower.coinBonus))));$('hud-hp-text',`${fmt(Math.ceil(tower.hp))} / ${fmt(Math.ceil(tower.maxHp))}`);el('hud-hp-bar').style.width=(tower.maxHp?cap(tower.hp/tower.maxHp*100,0,100):0)+'%';
  $('stat-dps',fmt(tower.damage));$('stat-aps',tower.attackSpeed.toFixed(1));$('stat-range',fmt(tower.range));$('stat-armor',Math.round(tower.armor*100)+'%');
  const stateText=gameOver?'DEFENSE LOST':paused?'SYSTEM PAUSED':waveState==='SPAWNING'?'HOSTILES INBOUND':waveState==='WAITING'?'CLEAR REMAINING HOSTILES':waveState==='COOLDOWN'?'AUTO NEXT IN '+Math.max(0,Math.ceil(waveCooldown))+'s':'WAVE CLEARED · PRESS NEXT WAVE';$('wave-status',stateText);
  const canAdvance=!gameOver&&!paused&&(waveState==='READY'||waveState==='COOLDOWN');const nextBtn=el('btn-next');nextBtn.disabled=!canAdvance;nextBtn.setAttribute('aria-disabled',String(!canAdvance));nextBtn.textContent=canAdvance?'▶ START WAVE '+(wave+1):gameOver?'DEFENSE LOST':'▶ NEXT WAVE · LOCKED';
- buttonTimer++;if(force||buttonTimer>=12){buttonTimer=0;renderUpgrades();if(currentTab==='workshop')renderWorkshop();}}
+ buttonTimer++;if(force||buttonTimer>=12){buttonTimer=0;renderUpgrades();if(currentTab==='workshop')renderWorkshop();if(currentTab==='achievements')renderAchievements();}}
 function gameLoop(ts){if(!lastFrame)lastFrame=ts;const dt=Math.min((ts-lastFrame)/1000,.10);lastFrame=ts;if(!paused&&!gameOver){runSeconds+=dt;if(waveState==='SPAWNING'||waveState==='WAITING')waveSeconds+=dt;accumulator+=dt*gameSpeed;let steps=0;while(accumulator>=FIXED && steps<36 && !gameOver){simulate(FIXED);accumulator-=FIXED;steps++;}if(steps===36)accumulator=Math.min(accumulator,FIXED*2);}draw();updateHUD();requestAnimationFrame(gameLoop);}
-function upgradeCard(key,isWorkshop){const spec=isWorkshop?WORKSHOP[key]:UPGRADE[key],level=isWorkshop?save[key].lvl:levels[key];const cost=isWorkshop?workshopCost(key):upgradeCost(key);const maxed=!isWorkshop&&level>=spec.max||!Number.isFinite(cost);const affordable=(isWorkshop?save.coins:roundCash)>=cost&&!maxed;const card=document.createElement('article');card.className='upgrade';const label=document.createElement('div');label.className='upgrade-info';const value=level*spec.inc;let effect=(Number.isInteger(value)?fmt(value):value.toFixed(2))+(key==='defensePct'||key==='rapidFire'||key==='cashBonus'||key==='coinBonus'||key==='baseCashMult'||key==='baseCoinMult'?' bonus':'');label.innerHTML=`<div class="upgrade-name">${spec.name} <span>LV ${level}</span></div><div class="upgrade-desc">${spec.desc}</div><div class="upgrade-effect">${isWorkshop?'Permanent boost':'Current bonus'}: +${effect}</div>`;
- const btn=document.createElement('button');btn.className='buy-btn'+(isWorkshop?' purple-buy':'');btn.disabled=!affordable;btn.innerHTML=(maxed?'MAX LEVEL':affordable?'UPGRADE':'NEED MORE')+`<small>${maxed?'—':(isWorkshop?'◈ '+fmt(cost)+' COINS':money(cost))}</small>`;btn.setAttribute('aria-label',`Buy ${spec.name} for ${fmt(cost)} ${isWorkshop?'coins':'cash'}`);btn.onclick=()=>isWorkshop?buyWorkshop(key):buyUpgrade(key);card.append(label,btn);return card;}
-function renderUpgrades(){if(currentTab!=='run')return;const list=el('upgrades-list');const previous=list.scrollTop;const frag=document.createDocumentFragment();for(const [key,d] of Object.entries(UPGRADE))if(d.tab===currentSub)frag.appendChild(upgradeCard(key,false));list.replaceChildren(frag);list.scrollTop=previous;}
-function renderWorkshop(){if(currentTab!=='workshop')return;const list=el('workshop-list');const previous=list.scrollTop;const frag=document.createDocumentFragment();for(const key of Object.keys(WORKSHOP))frag.appendChild(upgradeCard(key,true));list.replaceChildren(frag);list.scrollTop=previous;}
-function buyUpgrade(key){if(gameOver)return;const d=UPGRADE[key],cost=upgradeCost(key);if(!Number.isFinite(cost)||levels[key]>=d.max||roundCash<cost)return;roundCash-=cost;levels[key]++;recalculate();updateHUD(true);}
-function buyWorkshop(key){const cost=workshopCost(key);if(!Number.isFinite(cost)||save.coins<cost)return;save.coins-=cost;save[key].lvl++;persist();renderWorkshop();updateHUD(true);notify(WORKSHOP[key].name+' saved · applies next run');}
-function selectTab(tab){currentTab=tab;el('tab-run').classList.toggle('active',tab==='run');el('tab-workshop').classList.toggle('active',tab==='workshop');el('tab-run').setAttribute('aria-selected',tab==='run');el('tab-workshop').setAttribute('aria-selected',tab==='workshop');el('run-view').style.display=tab==='run'?'flex':'none';el('workshop-view').style.display=tab==='workshop'?'flex':'none';if(tab==='run')renderUpgrades();else renderWorkshop();}
+const PCT_KEYS=new Set(['defensePct','rapidFire','cashBonus','coinBonus','baseCashMult','baseCoinMult']);
+function statText(key,value){if(PCT_KEYS.has(key))return Math.round(value*100)+'%';return Number.isInteger(value)?fmt(value):value.toFixed(2).replace(/\.?0+$/,'');}
+function upgradeEffectText(key,isWorkshop){
+  const spec=isWorkshop?WORKSHOP[key]:UPGRADE[key],level=isWorkshop?save[key].lvl:levels[key];
+  const maxed=!isWorkshop&&level>=spec.max;
+  if(!isWorkshop&&(key==='cashPerKill'||key==='cashBonus')){
+    const now=cashPerKillNow();
+    const next=maxed?'MAX':cashText((key==='cashPerKill'?(tower.cashPerKill+spec.inc)*tower.cashBonus:tower.cashPerKill*(tower.cashBonus+spec.inc))*waveCashMult());
+    return 'Cash / kill: '+cashText(now)+' → '+next;
+  }
+  const current=statText(key,level*spec.inc);
+  const next=maxed?'MAX':'+'+statText(key,(level+1)*spec.inc);
+  return (isWorkshop?'Permanent':'Current')+': +'+current+' · Next: '+next;
+}
+function createUpgradeCard(key,isWorkshop){
+  const spec=isWorkshop?WORKSHOP[key]:UPGRADE[key];
+  const card=document.createElement('article');card.className='upgrade';
+  const label=document.createElement('div');label.className='upgrade-info';
+  const name=document.createElement('div');name.className='upgrade-name';name.textContent=spec.name;
+  const lv=document.createElement('span');name.append(' ',lv);
+  const dealTag=document.createElement('span');dealTag.className='deal-tag hidden';dealTag.textContent='DEAL';name.append(dealTag);
+  const desc=document.createElement('div');desc.className='upgrade-desc';desc.textContent=spec.desc;
+  const effect=document.createElement('div');effect.className='upgrade-effect';
+  label.append(name,desc,effect);
+  const btn=document.createElement('button');btn.type='button';btn.className='buy-btn'+(isWorkshop?' purple-buy':'');
+  btn.onclick=()=>isWorkshop?buyWorkshop(key):buyUpgrade(key);
+  card.append(label,btn);
+  return {card,lv,effect,btn,dealTag};
+}
+function updateUpgradeCard(ref,key,isWorkshop){
+  const spec=isWorkshop?WORKSHOP[key]:UPGRADE[key];
+  const level=isWorkshop?save[key].lvl:levels[key];
+  const cost=isWorkshop?workshopCost(key):upgradeCost(key);
+  const maxed=!isWorkshop&&level>=spec.max;
+  const isDeal=!isWorkshop&&deal?.key===key;
+  const affordable=(isWorkshop?save.coins:roundCash)>=cost&&!maxed;
+  ref.lv.textContent='LV '+level;
+  ref.effect.textContent=upgradeEffectText(key,isWorkshop);
+  ref.card.classList.toggle('has-deal',isDeal);
+  ref.dealTag.classList.toggle('hidden',!isDeal);
+  ref.btn.disabled=!affordable;
+  let small=maxed?'—':(isWorkshop?'◈ '+fmt(cost)+' COINS':money(cost));
+  if(isDeal&&!maxed)small='<s>'+money(baseUpgradeCost(key))+'</s> '+money(cost);
+  ref.btn.innerHTML=(maxed?'MAX LEVEL':affordable?(isDeal?'DEAL -'+Math.round(deal.discount*100)+'%':'UPGRADE'):'NEED MORE')+'<small>'+small+'</small>';
+  ref.btn.setAttribute('aria-label',maxed?`Max level: ${spec.name}`:`Buy ${spec.name} for ${fmt(cost)} ${isWorkshop?'coins':'cash'}`);
+}
+function renderUpgrades(){
+  if(currentTab!=='run')return;
+  const list=el('upgrades-list');
+  const keys=Object.entries(UPGRADE).filter(([,d])=>d.tab===currentSub).map(([k])=>k);
+  if(list.dataset.mode!=='run'||list.dataset.sub!==currentSub){
+    const frag=document.createDocumentFragment();list._refs={};
+    for(const key of keys){const ref=createUpgradeCard(key,false);list._refs[key]=ref;frag.append(ref.card);}
+    list.replaceChildren(frag);list.dataset.mode='run';list.dataset.sub=currentSub;
+  }
+  for(const key of keys){const ref=list._refs[key];if(ref)updateUpgradeCard(ref,key,false);}
+}
+function renderWorkshop(){
+  if(currentTab!=='workshop')return;
+  const list=el('workshop-list');const keys=Object.keys(WORKSHOP);
+  if(list.dataset.mode!=='workshop'){
+    const frag=document.createDocumentFragment();list._refs={};
+    for(const key of keys){const ref=createUpgradeCard(key,true);list._refs[key]=ref;frag.append(ref.card);}
+    list.replaceChildren(frag);list.dataset.mode='workshop';
+  }
+  for(const key of keys){const ref=list._refs[key];if(ref)updateUpgradeCard(ref,key,true);}
+}
+function renderAchievements(){
+  if(currentTab!=='achievements')return;
+  const list=el('achievements-list');const frag=document.createDocumentFragment();let unlockedCount=0;
+  for(const [id,a] of Object.entries(ACHIEVEMENTS)){
+    const unlocked=!!save.achievements[id];if(unlocked)unlockedCount++;
+    const card=document.createElement('article');card.className='achievement'+(unlocked?' unlocked':'');
+    const info=document.createElement('div');info.className='achievement-info';
+    const name=document.createElement('div');name.className='achievement-name';name.textContent=a.name;
+    const desc=document.createElement('div');desc.className='achievement-desc';desc.textContent=a.desc;
+    const progress=document.createElement('div');progress.className='achievement-progress';progress.textContent=unlocked?'COMPLETE':a.progress();
+    info.append(name,desc,progress);
+    const reward=document.createElement('div');reward.className='achievement-reward';reward.textContent='◈ '+fmt(a.reward)+' COINS';
+    card.append(info,reward);frag.append(card);
+  }
+  list.replaceChildren(frag);
+  $('achievement-count',unlockedCount+' / '+Object.keys(ACHIEVEMENTS).length);
+}
+function renderDealBanner(){
+  const node=el('deal-banner');if(!node)return;
+  if(!deal||gameOver){node.classList.add('hidden');node.textContent='';return;}
+  const spec=UPGRADE[deal.key];node.classList.remove('hidden');
+  node.innerHTML='<strong>DEAL</strong> '+spec.name+' <span class="deal-tab">'+spec.tab.toUpperCase()+'</span> '+Math.round(deal.discount*100)+'% off · '+deal.wavesLeft+' wave'+(deal.wavesLeft===1?'':'s')+' left';
+}
+function rollDeal(){
+  if(deal||gameOver)return;
+  const keys=Object.keys(UPGRADE).filter(k=>levels[k]<UPGRADE[k].max);
+  if(!keys.length||Math.random()>.45)return;
+  const key=keys[Math.floor(Math.random()*keys.length)];
+  deal={key,discount:.25,wavesLeft:3};
+  renderDealBanner();renderUpgrades();
+  notify('Upgrade deal: '+UPGRADE[key].name+' ('+UPGRADE[key].tab.toUpperCase()+') 25% off for 3 waves');
+}
+function checkAchievements(){
+  const unlocked=[];let reward=0;
+  for(const [id,a] of Object.entries(ACHIEVEMENTS)){
+    if(save.achievements[id])continue;
+    if(a.check()){save.achievements[id]=true;save.coins=cap(save.coins+a.reward,0,1e15);reward+=a.reward;unlocked.push(a.name);}
+  }
+  if(!unlocked.length)return 0;
+  persist();
+  if(currentTab==='workshop')renderWorkshop();
+  if(currentTab==='achievements')renderAchievements();
+  updateHUD(true);
+  notify('Achievement unlocked: '+unlocked.join(', ')+' · +'+fmt(reward)+' Coins');
+  if(tower.x!==undefined){addNumber(tower.x,tower.y-85,'ACHIEVEMENT +'+fmt(reward)+' ◈',palette().accent);addParticles(tower.x,tower.y-40,palette().accent,24,.9);}
+  return unlocked.length;
+}
+function buyUpgrade(key){
+  if(gameOver)return;
+  const d=UPGRADE[key],cost=upgradeCost(key);
+  if(!Number.isFinite(cost)||levels[key]>=d.max||roundCash<cost)return;
+  roundCash-=cost;levels[key]++;
+  if(deal&&deal.key===key){deal=null;notify('Upgrade deal used');renderDealBanner();}
+  recalculate();renderUpgrades();updateHUD(true);
+}
+function buyWorkshop(key){
+  const cost=workshopCost(key);
+  if(!Number.isFinite(cost)||save.coins<cost)return;
+  save.coins-=cost;save[key].lvl++;persist();renderWorkshop();updateHUD(true);
+  notify(WORKSHOP[key].name+' saved · applies next run');checkAchievements();
+}
+function selectTab(tab){
+  currentTab=tab;
+  const side=document.querySelector('.sidebar');if(side)side.scrollTop=0;
+  for(const [id,name] of [['tab-run','run'],['tab-workshop','workshop'],['tab-achievements','achievements']]){
+    const node=el(id);node.classList.toggle('active',tab===name);node.setAttribute('aria-selected',String(tab===name));
+  }
+  el('run-view').style.display=tab==='run'?'flex':'none';
+  el('workshop-view').style.display=tab==='workshop'?'flex':'none';
+  el('achievements-view').style.display=tab==='achievements'?'flex':'none';
+  if(tab==='run')renderUpgrades();else if(tab==='workshop')renderWorkshop();else renderAchievements();
+}
 function selectSub(tab){currentSub=tab;for(const k of ['attack','defense','utility']){const a=el('sub-'+k);a.classList.toggle('active',k===tab);a.setAttribute('aria-selected',k===tab);} $('upgrade-title',tab.toUpperCase()+' SYSTEMS');if(currentTab!=='run')selectTab('run');renderUpgrades();}
 function cycleSpeed(){gameSpeed=gameSpeed===1?2:gameSpeed===2?4:1;$('txt-speed',gameSpeed+'×');notify('Game speed: '+gameSpeed+'×');}
 function toggleAuto(){autoWave=!autoWave;el('btn-autowave').classList.toggle('on',autoWave);el('btn-autowave').classList.toggle('off',!autoWave);el('btn-autowave').setAttribute('aria-pressed',String(autoWave));$('txt-auto',autoWave?'AUTO ON':'AUTO OFF');
@@ -597,14 +963,19 @@ function toggleAuto(){autoWave=!autoWave;el('btn-autowave').classList.toggle('on
  notify(autoWave?'Auto wave enabled · '+AUTO_WAVE_WAIT+'s between waves':'Auto wave off · press NEXT WAVE');updateHUD(true);}
 function togglePause(){if(gameOver)return;paused=!paused;$('txt-pause',paused?'▶ RESUME':'Ⅱ PAUSE');updateHUD(true);}
 function manualNext(){if(!gameOver&&!paused&&(waveState==='READY'||waveState==='COOLDOWN')){startWave(wave+1);}}
-el('theme-select').addEventListener('change',e=>applyTheme(e.target.value));el('btn-speed').onclick=cycleSpeed;el('btn-autowave').onclick=toggleAuto;el('btn-pause').onclick=togglePause;el('btn-next').onclick=manualNext;el('btn-new-run').onclick=reset;el('btn-restart').onclick=reset;el('btn-visit-workshop').onclick=()=>{el('gameover-modal').classList.add('hidden');selectTab('workshop');notify('Spend coins, then START NEW RUN on the battlefield');};el('tab-run').onclick=()=>selectTab('run');el('tab-workshop').onclick=()=>selectTab('workshop');for(const k of ['attack','defense','utility'])el('sub-'+k).onclick=()=>selectSub(k);
-document.addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;const k=e.key.toLowerCase();if(k===' '){e.preventDefault();togglePause();}else if(k==='1')selectSub('attack');else if(k==='2')selectSub('defense');else if(k==='3')selectSub('utility');else if(k==='w')selectTab(currentTab==='workshop'?'run':'workshop');else if(k==='g')cycleSpeed();else if(k==='a')toggleAuto();else if(k==='n')manualNext();else if(k==='t')cycleTheme();else if(k==='r'&&gameOver)reset();});
+el('btn-theme-gallery').onclick=openThemeGallery;el('btn-theme-close').onclick=closeThemeGallery;el('theme-modal').addEventListener('click',e=>{if(e.target===el('theme-modal'))closeThemeGallery();});el('theme-search').addEventListener('input',renderThemeGallery);el('btn-speed').onclick=cycleSpeed;el('btn-autowave').onclick=toggleAuto;el('btn-pause').onclick=togglePause;el('btn-next').onclick=manualNext;el('btn-new-run').onclick=reset;el('btn-restart').onclick=reset;el('btn-visit-workshop').onclick=()=>{el('gameover-modal').classList.add('hidden');selectTab('workshop');notify('Spend coins, then START NEW RUN on the battlefield');};el('tab-run').onclick=()=>selectTab('run');el('tab-workshop').onclick=()=>selectTab('workshop');el('tab-achievements').onclick=()=>selectTab('achievements');for(const k of ['attack','defense','utility'])el('sub-'+k).onclick=()=>selectSub(k);
+document.addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;const k=e.key.toLowerCase();if(k==='escape'&&!el('theme-modal').classList.contains('hidden')){e.preventDefault();closeThemeGallery();return;}if(!el('theme-modal').classList.contains('hidden'))return;if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(k===' '&&e.target.closest?.('button'))return;if(k===' '){e.preventDefault();togglePause();}else if(k==='1')selectSub('attack');else if(k==='2')selectSub('defense');else if(k==='3')selectSub('utility');else if(k==='4')selectTab('achievements');else if(k==='w')selectTab(currentTab==='workshop'?'run':'workshop');else if(k==='g')cycleSpeed();else if(k==='a')toggleAuto();else if(k==='n')manualNext();else if(k==='t')cycleTheme();else if(k==='r'&&gameOver)reset();});
 el('btn-export').onclick=()=>{const json=JSON.stringify({...save,format:'THE_TOWER_IDLE_SAVE_V1',exportedAt:new Date().toISOString()},null,2);const blob=new Blob([json],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='the-tower-workshop-save.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);notify('Workshop save exported');};
-el('btn-import').onclick=()=>el('import-file').click();el('import-file').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>100000)throw new Error('File too large');const data=JSON.parse(await f.text());if(!data||typeof data!=='object'||(!('coins' in data)&&!('baseDamage' in data)))throw new Error('Not a Tower save');if(!window.confirm('Import this Workshop save? It will REPLACE your current coins and permanent upgrade levels.'))return;save=validateImport(data);persist();renderWorkshop();updateHUD(true);notify('Save imported · restart to apply bonuses');}catch(err){notify('Import failed: '+err.message);}finally{e.target.value='';}});
+el('btn-import').onclick=()=>el('import-file').click();el('import-file').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>100000)throw new Error('File too large');const data=JSON.parse(await f.text());if(!data||typeof data!=='object'||(!('coins' in data)&&!('baseDamage' in data)))throw new Error('Not a Tower save');if(!window.confirm('Import this save? It will REPLACE your current coins, Workshop levels, achievements and lifetime totals.'))return;save=validateImport(data);const saved=persist();renderWorkshop();updateHUD(true);notify(saved?'Save imported · restart to apply bonuses':'Imported for this session only. Saving unavailable; Export Save to keep progress.');}catch(err){notify('Import failed: '+err.message);}finally{e.target.value='';}});
+el('btn-recovery-dismiss').onclick=()=>el('save-warning').classList.add('hidden');
+el('btn-recovery-download').onclick=()=>{
+  if(recoveryRaw===null)return;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([recoveryRaw],{type:'application/octet-stream'}));a.download='the-tower-original-save.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
 document.addEventListener('visibilitychange',()=>{lastFrame=0;accumulator=0;});
 applyTheme(loadTheme(),true);loadSave();resize();reset();requestAnimationFrame(gameLoop);
 // Test-only read interface: no mutation exposure in the UI.
-window.__TOWER_DEBUG__=Object.freeze({snapshot:()=>({runSeconds,waveSeconds,waveCooldown,wave, waveState,enemies:enemies.length,remaining:enemiesToSpawn,coins:save.coins,bestWave:save.bestWave,cash:roundCash,hp:tower.hp,maxHp:tower.maxHp,damage:tower.damage,attackSpeed:tower.attackSpeed,speed:gameSpeed,theme:activeTheme,paused,autoWave,gameOver,kills,save:structuredClone(save),levels:{...levels}})});
+window.__TOWER_DEBUG__=Object.freeze({snapshot:()=>({runSeconds,waveSeconds,waveCooldown,wave,waveState,enemies:enemies.length,remaining:enemiesToSpawn,coins:save.coins,bestWave:save.bestWave,cash:roundCash,hp:tower.hp,maxHp:tower.maxHp,damage:tower.damage,attackSpeed:tower.attackSpeed,speed:gameSpeed,theme:activeTheme,paused,autoWave,gameOver,kills,wavesCleared,totalKills:save.totalKills,totalWaves:save.totalWaves,deal:deal?{...deal}:null,achievements:{...save.achievements},save:structuredClone(save),levels:{...levels}})});
 })();
 </script>
 </body>
